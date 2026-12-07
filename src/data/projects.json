@@ -52,7 +52,7 @@
       "Axios"
     ],
     "github": "https://github.com/CodesRahul96/Blogsify.git",
-    "demo": "https://blogsify.vercel.app/",
+    "demo": "https://blogsify.indevs.in/",
     "image": "blogsify"
   },
   {
@@ -272,19 +272,19 @@
   },
   {
     "id": 17,
-    "title": "OmenControl for Linux",
-    "description": "Open-source GTK4 Linux control center for HP Omen & Victus laptops. Replaces the Windows OMEN Gaming Hub with native fan control (15-sample hysteresis), zero-overhead RGB keyboard lighting, GPU MUX switching (Hybrid/Discrete/Integrated), WMI hardware power profiles, and real-time CPU/GPU telemetry dashboards.",
+    "title": "OMEN Space for Linux",
+    "description": "Open-source Rust and GTK4 hardware control center and kernel driver integration for HP Omen & Victus gaming laptops. Replaces the Windows OMEN Gaming Hub with native fan curves (15-sample hysteresis), zero-overhead RGB keyboard lighting, GPU MUX switching (Hybrid/Discrete/Integrated), WMI hardware power profiles, and real-time CPU/GPU telemetry dashboards.",
     "category": "Desktop App",
     "technologies": [
-      "Python",
+      "Rust",
       "GTK4",
       "Linux",
-      "Shell",
-      "ACPI",
-      "API Integration"
+      "Kernel Driver",
+      "ACPI / WMI",
+      "D-Bus"
     ],
-    "github": "https://github.com/CodesRahul96/OmenControlCenterforLinux.git",
-    "demo": "https://github.com/CodesRahul96/OmenControlCenterforLinux.git",
+    "github": "https://github.com/CodesRahul96/omen-space.git",
+    "demo": "https://github.com/CodesRahul96/omen-space",
     "image": "omencontrol",
     "contributed": true
   },

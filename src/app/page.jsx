@@ -54,13 +54,33 @@ const flagshipProjects = [
   },
   {
     id: 4,
-    title: "OmenControl & Crunchyroll",
-    badge: "Systems & Desktop Engineering",
-    category: "Linux & Desktop Software",
-    stack: ["Python", "GTK4", "Electron", "Linux WMI", "Node.js"],
-    summary: "Hardware fan tuning and dynamic RGB management utility for HP Omen gaming laptops on Linux (ACPI WMI integration), alongside a dedicated hardware-accelerated Linux desktop streaming client.",
-    demo: "https://github.com/CodesRahul96/OmenControl-Linux.git",
-    github: "https://github.com/CodesRahul96/Crunchyroll-Linux-Desktop.git"
+    title: "OMEN Space for Linux",
+    badge: "Rust & Kernel Driver",
+    category: "Linux & Systems Software",
+    stack: ["Rust", "GTK4", "Linux ACPI / WMI", "Kernel Driver", "D-Bus"],
+    summary: "Open-source hardware control center and Linux kernel driver for HP Omen & Victus gaming laptops. Provides native fan control curves with hysteresis, GPU MUX switching, power profiles, and dynamic RGB management.",
+    demo: "https://github.com/CodesRahul96/omen-space",
+    github: "https://github.com/CodesRahul96/omen-space.git"
+  },
+  {
+    id: 5,
+    title: "Crunchyroll Desktop for Linux",
+    badge: "Desktop & DRM Engineering",
+    category: "Desktop Applications",
+    stack: ["Electron", "Node.js", "Widevine DRM", "JavaScript", "Linux"],
+    summary: "Feature-rich cross-platform desktop streaming client with Widevine DRM support, hardware-accelerated video playback, Picture-in-Picture mode, auto intro skip, and persistent session state.",
+    demo: "https://github.com/CodesRahul96/Crunchyroll-Desktop/releases",
+    github: "https://github.com/CodesRahul96/Crunchyroll-Desktop.git"
+  },
+  {
+    id: 6,
+    title: "PlayNox Player",
+    badge: "Native Android & libmpv",
+    category: "Mobile Media Architecture",
+    stack: ["Kotlin", "Jetpack Compose", "libmpv", "Hardware Acceleration", "Material 3"],
+    summary: "High-performance native Android media player engineered in Kotlin with Jetpack Compose, libmpv C++ hardware decoding engine, dynamic Material You color theming, and precision gesture controls.",
+    demo: "https://github.com/CodesRahul96/PlayNox.git",
+    github: "https://github.com/CodesRahul96/PlayNox.git"
   }
 ];
 

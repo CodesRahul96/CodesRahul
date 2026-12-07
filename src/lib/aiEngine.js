@@ -12,7 +12,7 @@ export const RAHUL_PROFILE = {
   whatsappUrl: "https://wa.me/918805159425",
   github: "https://github.com/codesrahul96",
   linkedin: "https://linkedin.com/in/codesrahul",
-  blog: "https://blogsify.vercel.app/",
+  blog: "https://blogsify.indevs.in/",
   education: "B.Sc. in Computer Science (2017 - 2020) from Savitribai Phule Pune University",
   availability: "Available for freelance projects, contractual software engineering, and full-time senior development roles.",
   skills: {

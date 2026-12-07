@@ -34,12 +34,12 @@ const nextConfig = {
       // 2. Blog external redirects
       {
         source: '/blog',
-        destination: 'https://blogsify.vercel.app/',
+        destination: 'https://blogsify.indevs.in/',
         permanent: false,
       },
       {
         source: '/blogs',
-        destination: 'https://blogsify.vercel.app/',
+        destination: 'https://blogsify.indevs.in/',
         permanent: false,
       },
     ];

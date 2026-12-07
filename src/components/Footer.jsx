@@ -74,7 +74,7 @@ function Footer() {
           {/* Navigation & Social Links */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
             <a 
-              href="https://blogsify.vercel.app/" 
+              href="https://blogsify.indevs.in/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className={footerLinkClass}

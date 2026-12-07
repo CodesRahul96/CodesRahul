@@ -138,7 +138,7 @@ const jsonLdSchema = {
         'https://github.com/CodesRahul96',
         'https://linkedin.com/in/codesrahul',
         'https://instagram.com/codes.rahul',
-        'https://blogsify.vercel.app/',
+        'https://blogsify.indevs.in/',
       ],
       knowsAbout: [
         'Full Stack Web Development',
@@ -305,7 +305,7 @@ const jsonLdSchema = {
           position: 3,
           name: 'Blogsify',
           description: 'Full-featured MERN stack blogging platform with secure JWT authentication, rich text editing, and real-time interaction.',
-          url: 'https://blogsify.vercel.app/',
+          url: 'https://blogsify.indevs.in/',
         },
         {
           '@type': 'ListItem',
