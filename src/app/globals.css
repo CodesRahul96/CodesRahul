@@ -175,12 +175,12 @@ html::view-transition {
 
 .theme-ripple--expand {
   transform: scale(0);
-  animation: theme-circle-expand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: theme-circle-expand 0.62s cubic-bezier(0.35, 0, 0.15, 1) forwards;
 }
 
 .theme-ripple--contract {
   transform: scale(1);
-  animation: theme-circle-contract 0.58s cubic-bezier(0.35, 0, 0.15, 1) forwards;
+  animation: theme-circle-contract 0.62s cubic-bezier(0.35, 0, 0.15, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

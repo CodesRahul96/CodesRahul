@@ -257,8 +257,8 @@ export function ThemeProvider({ children }) {
           document.documentElement.animate(
             { clipPath },
             {
-              duration: 480,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              duration: 620,
+              easing: "cubic-bezier(0.35, 0, 0.15, 1)",
               fill: "forwards",
               pseudoElement: isNextLight
                 ? "::view-transition-new(root)"
