@@ -15,16 +15,16 @@ export default function ThemedToaster() {
         style:
           resolvedTheme === "light"
             ? {
-                background: "#ffffff",
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-                color: "#0f172a",
-                boxShadow: "0 10px 25px rgba(0, 0, 0, 0.08)",
+                background: "#FAF9F6",
+                border: "1px solid #DCDAD3",
+                color: "#111214",
+                borderRadius: "0px",
               }
             : {
-                background: "#070913",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#ffffff",
-                boxShadow: "0 10px 25px rgba(0, 0, 0, 0.5)",
+                background: "#101114",
+                border: "1px solid #24262B",
+                color: "#F2F1EC",
+                borderRadius: "0px",
               },
       }}
     />

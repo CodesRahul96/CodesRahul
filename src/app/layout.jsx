@@ -1,13 +1,25 @@
 import './globals.css';
+import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Preloader from '../components/Preloader';
-import AppBackground from '../components/AppBackground';
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from '../context/ThemeContext';
 import ThemedToaster from '../components/ThemedToaster';
 import PortfolioChatbot from '../components/PortfolioChatbot';
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '700'],
+  variable: '--font-sans',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
+});
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://www.codesrahul.in'),
@@ -321,7 +333,7 @@ const jsonLdSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${dmSans.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -341,7 +353,7 @@ export default function RootLayout({ children }) {
                     root.style.colorScheme = 'light';
                   }
                   var meta = document.querySelector('meta[name="theme-color"]');
-                  var color = isDark ? '#050508' : '#f8fafc';
+                  var color = isDark ? '#08080A' : '#FAF9F6';
                   if (!meta) {
                     meta = document.createElement('meta');
                     meta.setAttribute('name', 'theme-color');
@@ -358,13 +370,12 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body suppressHydrationWarning className="bg-[#f8fafc] text-slate-900 dark:bg-[#050508] dark:text-gray-200 antialiased selection:bg-amber-500 selection:text-black relative transition-colors duration-300">
+      <body suppressHydrationWarning className="font-sans bg-night text-chalk antialiased selection:bg-acid selection:text-[#08080A] relative">
         <ThemeProvider>
-          <AppBackground />
-          <div className="flex flex-col min-h-screen relative z-10">
+          <div className="flex flex-col min-h-screen relative">
             <Preloader />
             <Navbar />
-            <main className="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto w-full">
+            <main className="flex-1 w-full">
               {children}
             </main>
             <Footer />

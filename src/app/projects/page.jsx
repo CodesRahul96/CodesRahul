@@ -1,19 +1,26 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { FaSearch } from "react-icons/fa";
 import ProjectCard from "../../components/ProjectCard";
+import ContactStrip from "../../components/ContactStrip";
 import projectsData from "../../data/projects.json";
 
-export const dynamic = 'force-dynamic'; // keep client interactivity
+export const dynamic = "force-dynamic";
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const projects = useMemo(() => (Array.isArray(projectsData) ? projectsData : []), []);
+  const projects = useMemo(
+    () => (Array.isArray(projectsData) ? projectsData : []),
+    []
+  );
 
-  const categories = useMemo(() => ["All", "Web Development", "Frontend", "Android App", "Desktop App"], []);
+  const categories = useMemo(
+    () => ["All", "Web Development", "Frontend", "Android App", "Desktop App"],
+    []
+  );
+
   const categoryCounts = useMemo(() => {
     const counts = { All: projects.length };
     projects.forEach((p) => {
@@ -25,7 +32,9 @@ export default function Projects() {
   const filteredProjects = useMemo(() => {
     let filtered = projects;
     if (filter !== "All") {
-      filtered = filtered.filter((p) => p.category.trim().toLowerCase() === filter.trim().toLowerCase());
+      filtered = filtered.filter(
+        (p) => p.category.trim().toLowerCase() === filter.trim().toLowerCase()
+      );
     }
     if (searchTerm.trim() !== "") {
       const term = searchTerm.toLowerCase().trim();
@@ -40,69 +49,80 @@ export default function Projects() {
   }, [projects, filter, searchTerm]);
 
   return (
-    <section className="py-12 min-h-screen relative text-slate-900 dark:text-white animate-fadeIn transition-colors duration-300">
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        {/* Header */}
-        <div className="mb-16">
-          <div>
-            <h1 className="text-4xl md:text-6xl font-sans font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
-              Selected Works.
-            </h1>
-            <div className="w-full h-[1px] bg-gradient-to-r from-amber-500/50 via-cyan-500/50 to-transparent mb-6" />
-            <p className="text-slate-600 dark:text-gray-400 text-lg font-light max-w-xl">
-              A curated collection of web applications, mobile platforms, and architectural systems.
-            </p>
+    <div className="w-full">
+      <section className="border-b border-edge">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <p className="text-sm text-mist">Portfolio</p>
+          <h1 className="mt-4 font-serif text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[1.08] text-chalk">
+            Selected works.
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-mist md:text-lg">
+            Web platforms, native Android applications, and Linux desktop tools built and shipped.
+          </p>
+
+          {/* Filter & Search Bar */}
+          <div className="mt-10 flex flex-col gap-4 border-t border-edge pt-8 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              role="group"
+              aria-label="Filter projects by platform"
+              className="flex flex-wrap gap-2"
+            >
+              {categories.map((category) => {
+                const isActive = filter === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setFilter(category)}
+                    className={`h-10 rounded-full border px-4 text-sm transition-colors duration-200 ${
+                      isActive
+                        ? "border-acid bg-acid font-medium text-[#08080A]"
+                        : "border-edge text-mist hover:border-chalk/30 hover:text-chalk"
+                    }`}
+                  >
+                    {category}{" "}
+                    <span className="opacity-70">({categoryCounts[category] || 0})</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="w-full lg:w-72">
+              <input
+                type="text"
+                placeholder="Search by name or tech..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search projects"
+                className="h-10 w-full rounded-sm border border-edge bg-panel px-3.5 text-sm text-chalk placeholder:text-mist/60 focus:border-acid focus:outline-none focus-visible:ring-2 focus-visible:ring-acid/40"
+              />
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Filters & Search */}
-        <div className="mb-14 flex flex-col md:flex-row justify-between items-start gap-6 p-6 rounded-2xl bg-white/80 dark:bg-white/[0.02] backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-2xl transition-colors duration-300">
-          {/* Category Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => {
-              const isActive = filter === category;
-              return (
-                <button
-                  key={category}
-                  onClick={() => setFilter(category)}
-                  className={`text-xs font-mono tracking-wider uppercase px-4 py-2.5 rounded-full transition-all duration-200 ${
-                    isActive
-                      ? "bg-amber-500 text-black font-bold shadow-sm"
-                      : "bg-slate-100 hover:bg-slate-200/80 border border-slate-300/80 text-slate-700 hover:text-slate-900 dark:bg-white/5 dark:border-white/10 dark:text-gray-400 dark:hover:text-white dark:hover:border-white/30"
-                  }`}
-                >
-                  {category} <span className="opacity-60 ml-1">({categoryCounts[category] || 0})</span>
-                </button>
-              );
-            })}
-          </div>
+      <section>
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
+          <p className="mb-6 text-sm text-mist">
+            {filteredProjects.length}{" "}
+            {filteredProjects.length === 1 ? "project" : "projects"} shown
+          </p>
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-72">
-            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-gray-400 text-xs" />
-            <input
-              type="text"
-              placeholder="Search projects..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-100/90 dark:bg-white/5 border border-slate-300/80 dark:border-white/10 focus:border-amber-500/60 dark:focus:border-amber-500/50 py-2.5 pl-10 pr-4 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 outline-none transition-all rounded-full backdrop-blur-md"
-            />
-          </div>
-        </div>
-
-        {/* Clean Project Cards Grid without layout pop glitching */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
           {filteredProjects.length > 0 ? (
-            filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
           ) : (
-            <p className="text-slate-500 dark:text-gray-400 font-mono text-sm col-span-2 py-8 text-center bg-white/80 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 rounded-2xl shadow-sm">
-              No projects matching your search criteria.
-            </p>
+            <div className="border border-edge bg-panel px-6 py-12 text-center text-sm text-mist">
+              No projects match your current filter.
+            </div>
           )}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <ContactStrip />
+    </div>
   );
 }

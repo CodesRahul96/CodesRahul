@@ -1,225 +1,133 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaDownload, FaSpinner } from "react-icons/fa";
-import { NAV_LINKS, CV_FILE_ID, CV_FILENAME } from "../constants";
+import { NAV_LINKS, CV_LOCAL_PATH, CV_FILENAME } from "../constants";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleDownloadCV = useCallback(() => {
-    const cvUrl = `https://drive.google.com/uc?export=download&id=${CV_FILE_ID}`;
-
-    setIsDownloading(true);
-
-    const link = document.createElement("a");
-    link.href = cvUrl;
-    link.download = CV_FILENAME;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setTimeout(() => {
-      setIsDownloading(false);
-    }, 1500);
-  }, []);
 
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev);
   }, []);
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "py-3 bg-white/70 dark:bg-[#050508]/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-[#050508]/65 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.5)] border-b border-slate-200/80 dark:border-white/10"
-            : "py-6 bg-transparent"
-        }`}
-        style={scrolled ? { backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)' } : {}}
-      >
-        <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center w-full">
-          
-          {/* Logo Brand Badge */}
-          <Link href="/" prefetch={true} className="group flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-black font-black text-sm shadow-sm group-hover:scale-105 transition-transform">
-              R
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-xl font-black tracking-tight">
-                <span className="text-slate-900 dark:text-white">Codes</span><span className="text-amber-500">Rahul</span>
-              </span>
-              <span className="text-xs font-mono tracking-wide text-amber-600 dark:text-amber-400 font-medium">
-                Software Engineer
-              </span>
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-edge bg-night/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-20 md:px-10">
+        {/* Brand */}
+        <Link
+          href="/"
+          prefetch={true}
+          className="shrink-0 font-serif text-lg font-semibold text-chalk"
+        >
+          CodesRahul<span className="text-acidText">.</span>
+        </Link>
 
-          {/* Desktop Floating Pill Nav */}
-          <ul className="hidden md:flex space-x-1 items-center bg-white/80 dark:bg-slate-950/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 px-3 py-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-colors duration-300">
+        {/* Desktop Nav */}
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          {NAV_LINKS.map((item) => {
+            const isActive = pathname === item.path;
+            return (
+              <Link
+                key={item.name}
+                href={item.path}
+                prefetch={true}
+                className={`whitespace-nowrap text-sm transition-colors duration-200 ${
+                  isActive ? "text-chalk font-medium" : "text-mist hover:text-chalk"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
+          <a
+            href={CV_LOCAL_PATH}
+            download={CV_FILENAME}
+            className="inline-flex h-10 shrink-0 items-center rounded-full border border-edge px-4 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"
+          >
+            Download CV
+          </a>
+          <Link
+            href="/contact"
+            className="inline-flex h-10 shrink-0 items-center rounded-full bg-acid px-5 text-sm font-medium text-[#08080A] transition-colors duration-200 hover:bg-acid/90"
+          >
+            Get in touch
+          </Link>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2.5 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-edge text-chalk transition-colors hover:border-chalk/40"
+          >
+            {isOpen ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                <path d="M4 8h16M4 16h16" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <div id="mobile-nav" className="border-t border-edge bg-night px-5 pb-6 md:hidden">
+          <nav aria-label="Mobile" className="divide-y divide-edge">
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.path;
               return (
-                <li key={item.name} className="relative">
-                  {item.external ? (
-                    <a
-                      href={item.path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 text-[11px] font-mono uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300 block text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10"
-                    >
-                      {item.name}
-                    </a>
-                  ) : (
-                    <Link
-                      href={item.path}
-                      prefetch={true}
-                      className={`relative z-10 text-[11px] font-mono uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300 block ${
-                        isActive
-                          ? "text-black font-bold bg-amber-500 shadow-sm"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10"
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  )}
-                </li>
+                <Link
+                  key={item.name}
+                  href={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`block py-3.5 text-sm ${
+                    isActive ? "text-chalk font-medium" : "text-mist"
+                  }`}
+                >
+                  {item.name}
+                </Link>
               );
             })}
-          </ul>
-
-          {/* Actions (Desktop: ThemeToggle + Resume CTA) */}
-          <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
-            <button
-              onClick={handleDownloadCV}
-              disabled={isDownloading}
-              className={`
-                group relative overflow-hidden
-                flex items-center gap-2.5 
-                border border-amber-500
-                bg-amber-500 hover:bg-amber-400
-                text-black font-mono text-[11px] uppercase tracking-widest font-bold
-                py-2.5 px-5 rounded-full
-                transition-all duration-300 shadow-sm
-                ${isDownloading ? "cursor-not-allowed opacity-50" : ""}
-              `}
+          </nav>
+          <div className="mt-4 flex flex-col gap-2.5">
+            <a
+              href={CV_LOCAL_PATH}
+              download={CV_FILENAME}
+              onClick={() => setIsOpen(false)}
+              className="flex h-11 w-full items-center justify-center rounded-full border border-edge text-sm font-medium text-chalk"
             >
-              {isDownloading ? (
-                <>
-                  <FaSpinner className="animate-spin text-xs" />
-                  <span>Processing</span>
-                </>
-              ) : (
-                <>
-                  <FaDownload className="text-xs transition-transform group-hover:-translate-y-0.5" />
-                  <span>Resume</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Mobile Right Bar: ThemeToggle + Hamburger Button */}
-          <div className="flex items-center space-x-2 md:hidden">
-            <ThemeToggle compact />
-            <button
-              onClick={toggleMenu}
-              className="text-slate-800 dark:text-white focus:outline-none z-50 relative p-2"
-              aria-label="Toggle Menu"
+              Download CV
+            </a>
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="flex h-11 w-full items-center justify-center rounded-full bg-acid text-sm font-medium text-[#08080A]"
             >
-              <div className="w-6 h-5 flex flex-col justify-between items-end">
-                <span
-                  className={`h-[2px] bg-amber-500 dark:bg-amber-400 block transition-all duration-300 ${
-                    isOpen ? "w-6 rotate-45 translate-y-2" : "w-6"
-                  }`}
-                />
-                <span
-                  className={`h-[2px] bg-slate-800 dark:bg-white block transition-all duration-300 ${
-                    isOpen ? "opacity-0" : "w-4"
-                  }`}
-                />
-                <span
-                  className={`h-[2px] bg-slate-800 dark:bg-white block transition-all duration-300 ${
-                    isOpen ? "w-6 -rotate-45 -translate-y-2" : "w-6"
-                  }`}
-                />
-              </div>
-            </button>
+              Get in touch
+            </Link>
           </div>
-        </div>
-      </nav>
-
-      {/* Mobile Glass Menu */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 bg-white/95 dark:bg-[#070710]/95 backdrop-blur-2xl z-[45] flex flex-col justify-center items-center px-6 overflow-hidden transition-colors duration-300">
-          <ul className="flex flex-col items-center space-y-8 w-full relative z-10 mt-8">
-            {NAV_LINKS.map((item) => (
-              <li key={item.name}>
-                {item.external ? (
-                  <a
-                    href={item.path}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={toggleMenu}
-                    className="text-3xl font-sans font-bold tracking-tight transition-colors duration-300 block text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white"
-                  >
-                    {item.name} ↗
-                  </a>
-                ) : (
-                  <Link
-                    href={item.path}
-                    prefetch={true}
-                    onClick={toggleMenu}
-                    className={`text-3xl font-sans font-bold tracking-tight transition-colors duration-300 block ${
-                      pathname === item.path
-                        ? "text-amber-500 dark:text-amber-400 font-bold italic"
-                        : "text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                )}
-              </li>
-            ))}
-            <li className="pt-6 w-full max-w-xs space-y-4">
-              <button
-                onClick={handleDownloadCV}
-                disabled={isDownloading}
-                className="w-full flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-widest py-3.5 px-6 rounded-xl shadow-sm"
-              >
-                {isDownloading ? (
-                  <>
-                    <FaSpinner className="animate-spin" />
-                    <span>Downloading...</span>
-                  </>
-                ) : (
-                  <>
-                    <FaDownload />
-                    <span>Download Resume</span>
-                  </>
-                )}
-              </button>
-            </li>
-          </ul>
         </div>
       )}
-    </>
+    </header>
   );
 };
 
-export default React.memo(Navbar);
+export default Navbar;

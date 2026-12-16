@@ -2,111 +2,108 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
+import { NAV_LINKS, CV_LOCAL_PATH, CV_FILENAME } from "../constants";
 
 function Footer() {
-  const pathname = usePathname();
-  const isContactPage = pathname === "/contact";
-
-  const footerLinkClass =
-    "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 px-4 py-2 rounded-full transition-all hover:border-amber-500/40 shadow-sm";
-
   return (
-    <footer className="relative z-10 w-full pt-16 pb-12 border-t border-slate-200 dark:border-white/10 bg-slate-100/40 dark:bg-white/[0.02] backdrop-blur-xl transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        
-        {/* Call to Action Banner - Context-aware */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16 gap-8 p-8 md:p-10 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.02] backdrop-blur-md shadow-xl dark:shadow-2xl relative overflow-hidden group transition-all duration-300">
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-          <div className="space-y-3 max-w-xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-mono font-medium">
-              {isContactPage ? "Portfolio Showcase" : "Available for New Projects"}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              {isContactPage ? (
-                <>
-                  Explore Production <span className="text-amber-500 dark:text-amber-400 italic">Case Studies.</span>
-                </>
-              ) : (
-                <>
-                  Let&apos;s Build <br className="hidden sm:inline" />
-                  <span className="text-amber-500 dark:text-amber-400 italic">Something Extraordinary.</span>
-                </>
-              )}
-            </h2>
-            <p className="text-slate-600 dark:text-gray-400 text-sm font-light leading-relaxed">
-              {isContactPage
-                ? "Browse 20+ shipped web applications, native Android platforms, and cloud architectural systems."
-                : "Have an ambitious project or want to level up your existing digital presence? Let's turn your vision into high-impact code."}
-            </p>
-          </div>
-
-          <Link 
-            href={isContactPage ? "/projects" : "/contact"}
-            className="relative z-10 group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-colors duration-150 shrink-0"
-          >
-            <span className="text-xs uppercase font-mono font-bold tracking-wider">
-              {isContactPage ? "View Projects" : "Get In Touch"}
-            </span>
-            <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+    <footer className="border-t border-edge bg-panel">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.5fr_1fr_1fr] md:px-10 md:py-16">
+        <div className="space-y-4">
+          <Link href="/" className="font-serif text-xl font-semibold text-chalk">
+            CodesRahul<span className="text-acidText">.</span>
           </Link>
-        </div>
-
-        {/* Bottom Navigation & Copyright */}
-        <div className="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Link href="/" className="group flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-black font-black text-xs shadow-sm  transition-transform">
-                R
-              </div>
-              <span className="text-xl font-black tracking-tight">
-                <span className="text-slate-900 dark:text-white">Codes</span><span className="text-amber-500">Rahul</span>
-              </span>
-            </Link>
-            <span className="hidden sm:inline text-slate-300 dark:text-gray-600">|</span>
-            <p className="text-xs font-mono text-slate-500 dark:text-gray-400">
-              © {new Date().getFullYear()} Rahul Misal. All rights reserved.
-            </p>
-          </div>
-
-          {/* Navigation & Social Links */}
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-            <a 
-              href="https://blogsify.indevs.in/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={footerLinkClass}
-              title="Blogsify — Technical Blog by Rahul Misal"
-            >
-              <span>Blog</span> <span aria-hidden="true">↗</span>
-            </a>
-            <a 
-              href="mailto:codesrahul96@gmail.com" 
-              className={footerLinkClass}
-            >
-              <FaEnvelope aria-hidden="true" /> <span>Email</span>
-            </a>
-            <a 
-              href="https://github.com/codesrahul96" 
-              target="_blank" 
-              rel="noreferrer" 
-              className={footerLinkClass}
-            >
-              <FaGithub aria-hidden="true" /> <span>GitHub</span>
-            </a>
-            <a 
-              href="https://linkedin.com/in/codesrahul" 
-              target="_blank" 
-              rel="noreferrer" 
-              className={footerLinkClass}
-            >
-              <FaLinkedin aria-hidden="true" /> <span>LinkedIn</span>
-            </a>
+          <p className="max-w-sm text-sm leading-relaxed text-mist">
+            Full stack developer and Android engineer based in Pune, India. Building Next.js web platforms, native Kotlin apps, and search-ready storefronts.
+          </p>
+          <div className="flex items-center gap-2.5 text-sm text-chalk">
+            <span className="h-2 w-2 rounded-full bg-acid" />
+            <span>Open to full-time roles and freelance work</span>
           </div>
         </div>
 
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-chalk">Pages</h3>
+          <ul className="space-y-2">
+            {NAV_LINKS.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.path}
+                  className="text-sm text-mist transition-colors hover:text-chalk"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={CV_LOCAL_PATH}
+                download={CV_FILENAME}
+                className="text-sm text-mist transition-colors hover:text-chalk"
+              >
+                Download CV
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-chalk">Contact</h3>
+          <ul className="space-y-2 text-sm text-mist">
+            <li>
+              <a href="mailto:codesrahul96@gmail.com" className="transition-colors hover:text-chalk">
+                Email
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/918805159425"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-chalk"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/codesrahul96"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-chalk"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://linkedin.com/in/codesrahul"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-chalk"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://blogsify.indevs.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-chalk"
+              >
+                Blogsify
+              </a>
+            </li>
+            <li className="pt-1 text-mist/80">Pune, Maharashtra, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-edge">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-sm text-mist sm:flex-row sm:items-center sm:justify-between md:px-10">
+          <span>© {new Date().getFullYear()} CodesRahul</span>
+          <span>Built with Next.js, React and Tailwind CSS</span>
+        </div>
       </div>
     </footer>
   );

@@ -36,7 +36,7 @@ function applyThemeToDOM(resolved) {
     meta.setAttribute("name", "theme-color");
     document.head.appendChild(meta);
   }
-  meta.setAttribute("content", isDark ? "#050508" : "#f8fafc");
+  meta.setAttribute("content", isDark ? "#08080A" : "#FAF9F6");
 }
 
 /**
@@ -249,7 +249,7 @@ export function ThemeProvider({ children }) {
         ripple.style.height = `${diameter}px`;
         ripple.style.left = `${x - diameter / 2}px`;
         ripple.style.top = `${y - diameter / 2}px`;
-        ripple.style.backgroundColor = nextResolved === "dark" ? "#050508" : "#f8fafc";
+        ripple.style.backgroundColor = nextResolved === "dark" ? "#08080A" : "#FAF9F6";
         document.body.appendChild(ripple);
 
         setTimeout(() => {

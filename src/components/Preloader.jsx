@@ -30,7 +30,7 @@ const Preloader = () => {
   return (
     <div className="fixed top-0 left-0 right-0 z-[9999] pointer-events-none">
       <div 
-        className="h-[3px] bg-gradient-to-r from-amber-500 via-amber-400 to-cyan-400 transition-all duration-300 ease-out shadow-[0_0_10px_rgba(245,158,11,0.8)]"
+        className="h-[2px] bg-acid transition-all duration-300 ease-out"
         style={{ 
           width: `${progress}%`,
           opacity: loading ? 1 : 0 
