@@ -3,6 +3,7 @@
 import React, { Suspense, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 import { sendEmail } from "../../actions/sendEmail";
 import { CV_LOCAL_PATH, CV_FILENAME } from "../../constants";
 
@@ -328,16 +329,18 @@ function ContactContent() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex h-11 items-center rounded-full bg-acid px-7 text-sm font-medium text-[#08080A] transition-colors hover:bg-acid/90 disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-acid px-7 text-sm font-medium text-[#08080A] transition-colors hover:bg-acid/90 disabled:opacity-50"
                 >
-                  {isSubmitting ? "Sending..." : "Send via Email"}
+                  <FaEnvelope className="text-[13px]" />
+                  <span>{isSubmitting ? "Sending..." : "Send via Email"}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleWhatsAppSend}
-                  className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors hover:border-chalk/40"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-[#08080A] transition-colors hover:bg-[#20BD5A] active:scale-[0.98]"
                 >
-                  Send via WhatsApp
+                  <FaWhatsapp className="text-[16px]" />
+                  <span>Send via WhatsApp</span>
                 </button>
               </div>
             </form>
