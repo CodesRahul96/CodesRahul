@@ -129,6 +129,14 @@
   z-index: 1;
 }
 
+html.theme-to-light::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-to-light::view-transition-new(root) {
+  z-index: 9999;
+}
+
 html::view-transition {
   position: fixed;
   inset: 0;
@@ -142,17 +150,28 @@ html.theme-transitioning *::after {
   transition: none !important;
 }
 
-@keyframes theme-circle-ripple {
+@keyframes theme-circle-expand {
   0% {
     transform: scale(0);
-    opacity: 0.95;
+    opacity: 0.96;
   }
   70% {
-    opacity: 0.95;
+    opacity: 0.96;
   }
   100% {
     transform: scale(1);
     opacity: 0;
+  }
+}
+
+@keyframes theme-circle-contract {
+  0% {
+    transform: scale(1);
+    opacity: 0.98;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0.98;
   }
 }
 
@@ -161,8 +180,17 @@ html.theme-transitioning *::after {
   border-radius: 9999px;
   pointer-events: none;
   z-index: 99999;
+  will-change: transform, opacity;
+}
+
+.theme-ripple--expand {
   transform: scale(0);
-  animation: theme-circle-ripple 0.65s cubic-bezier(0.35, 0, 0.15, 1) forwards;
+  animation: theme-circle-expand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.theme-ripple--contract {
+  transform: scale(1);
+  animation: theme-circle-contract 0.58s cubic-bezier(0.35, 0, 0.15, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -203,18 +203,23 @@ export function ThemeProvider({ children }) {
       } catch (_) {}
     };
 
-    // 3. Instant switch for reduced-motion preference
+    // 3. Instant switch when appearance doesn't change or reduced-motion is preferred
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      currentResolved === nextResolved ||
+      (typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     ) {
       commitThemeChange();
       return;
     }
 
-    // 4. Circular View Transitions API (Chromium, Safari 18+)
+    // 4. Bidirectional Circular View Transitions API (Chromium, Safari 18+)
+    //    - To Light: new snapshot expands OUT from button (0 -> endRadius)
+    //    - To Dark:  old snapshot contracts IN to button (endRadius -> 0)
     if (typeof document !== "undefined" && typeof document.startViewTransition === "function") {
-      document.documentElement.classList.add("theme-transitioning");
+      const root = document.documentElement;
+      root.classList.add("theme-transitioning");
+      root.classList.add(isNextLight ? "theme-to-light" : "theme-to-dark");
 
       const transition = document.startViewTransition(() => {
         flushSync(() => {
@@ -222,51 +227,69 @@ export function ThemeProvider({ children }) {
         });
       });
 
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-              `circle(0px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: isNextLight ? 650 : 580,
-            easing: "cubic-bezier(0.35, 0, 0.15, 1)",
-            fill: "forwards",
-            pseudoElement: "::view-transition-old(root)",
-          }
-        );
-      });
+      transition.ready
+        .then(() => {
+          const clipPath = isNextLight
+            ? [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ]
+            : [
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+                `circle(0px at ${x}px ${y}px)`,
+              ];
+
+          document.documentElement.animate(
+            { clipPath },
+            {
+              duration: isNextLight ? 650 : 580,
+              easing: isNextLight
+                ? "cubic-bezier(0.22, 1, 0.36, 1)"
+                : "cubic-bezier(0.35, 0, 0.15, 1)",
+              fill: "forwards",
+              pseudoElement: isNextLight
+                ? "::view-transition-new(root)"
+                : "::view-transition-old(root)",
+            }
+          );
+        })
+        .catch(() => {});
 
       transition.finished.finally(() => {
-        document.documentElement.classList.remove("theme-transitioning");
+        root.classList.remove("theme-transitioning", "theme-to-light", "theme-to-dark");
       });
       return;
     }
 
-    // 5. CSS expanding ripple circle fallback (Firefox, legacy browsers)
+    // 5. Bidirectional CSS ripple fallback (Firefox, legacy browsers)
     if (typeof document !== "undefined") {
       try {
         const ripple = document.createElement("div");
-        ripple.className = "theme-ripple";
+        ripple.className = `theme-ripple ${isNextLight ? "theme-ripple--expand" : "theme-ripple--contract"}`;
         const diameter = endRadius * 2.4;
         ripple.style.width = `${diameter}px`;
         ripple.style.height = `${diameter}px`;
         ripple.style.left = `${x - diameter / 2}px`;
         ripple.style.top = `${y - diameter / 2}px`;
-        ripple.style.backgroundColor = nextResolved === "dark" ? "#08080A" : "#FAF9F6";
-        document.body.appendChild(ripple);
 
-        setTimeout(() => {
+        if (isNextLight) {
+          ripple.style.backgroundColor = "#FAF9F6";
+          document.body.appendChild(ripple);
+          setTimeout(() => {
+            commitThemeChange();
+          }, 280);
+          setTimeout(() => {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+          }, 680);
+        } else {
+          // Commit dark underneath immediately, then contract the old light overlay inward
+          ripple.style.backgroundColor = "#FAF9F6";
+          document.body.appendChild(ripple);
           commitThemeChange();
-        }, 280);
-
-        setTimeout(() => {
-          if (ripple && ripple.parentNode) {
-            ripple.parentNode.removeChild(ripple);
-          }
-        }, 700);
+          setTimeout(() => {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+          }, 600);
+        }
         return;
       } catch (_) {}
     }

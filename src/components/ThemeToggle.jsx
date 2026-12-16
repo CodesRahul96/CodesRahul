@@ -51,7 +51,7 @@ export default function ThemeToggle({ className = "" }) {
       className={`
         relative flex h-10 w-10 items-center justify-center rounded-full
         border border-edge bg-panel text-chalk
-        hover:border-chalk/40 transition-colors duration-200
+        hover:border-chalk/40 active:scale-90 transition-[color,background-color,border-color,transform] duration-200
         cursor-pointer touch-manipulation shrink-0
         ${className}
       `}
