@@ -65,12 +65,24 @@ function getSavedTheme() {
   return "system";
 }
 
+export function getNextTheme(currentTheme) {
+  const osTheme = resolveAppearance("system");
+  if (currentTheme === "system") {
+    return osTheme === "dark" ? "light" : "dark";
+  }
+  if (osTheme === "dark") {
+    return currentTheme === "light" ? "dark" : "system";
+  }
+  return currentTheme === "dark" ? "light" : "system";
+}
+
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState("system");
   const [resolvedTheme, setResolvedTheme] = useState("dark");
   const [mounted, setMounted] = useState(false);
 
   const themeRef = useRef(theme);
+  const activeTransitionRef = useRef(null);
 
   useEffect(() => {
     themeRef.current = theme;
@@ -124,6 +136,7 @@ export function ThemeProvider({ children }) {
     const validTheme = nextTheme === "light" || nextTheme === "dark" ? nextTheme : "system";
     const nextResolved = resolveAppearance(validTheme);
 
+    themeRef.current = validTheme;
     setThemeState(validTheme);
     setResolvedTheme(nextResolved);
     applyThemeToDOM(nextResolved);
@@ -143,22 +156,11 @@ export function ThemeProvider({ children }) {
 
   /**
    * Smooth 3-state circular reveal toggle:
-   * System (Auto) -> Dark -> Light -> System (Auto)
+   * Cycles System -> Opposite -> Remaining -> System
    */
   const toggleTheme = (options) => {
     const currentResolved = resolveAppearance(themeRef.current);
-    const nextTheme =
-      themeRef.current === "system"
-        ? currentResolved === "dark"
-          ? "light"
-          : "dark"
-        : themeRef.current === "light"
-          ? currentResolved === "light" && resolveAppearance("system") === "dark"
-            ? "dark"
-            : "system"
-          : resolveAppearance("system") === "dark"
-            ? "light"
-            : "system";
+    const nextTheme = getNextTheme(themeRef.current);
     const nextResolved = resolveAppearance(nextTheme);
     const isNextLight = nextResolved === "light";
 
@@ -179,8 +181,10 @@ export function ThemeProvider({ children }) {
 
     if (targetEl && typeof targetEl.getBoundingClientRect === "function") {
       const rect = targetEl.getBoundingClientRect();
-      x = rect.left + rect.width / 2;
-      y = rect.top + rect.height / 2;
+      if (rect.width > 0 && rect.height > 0) {
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
     } else if (options && typeof options.clientX === "number" && typeof options.clientY === "number") {
       x = options.clientX;
       y = options.clientY;
@@ -191,9 +195,10 @@ export function ThemeProvider({ children }) {
     const vh = typeof window !== "undefined" ? Math.max(window.innerHeight, document.documentElement.clientHeight || 0) : 0;
     const maxDistX = Math.max(x, vw - x);
     const maxDistY = Math.max(y, vh - y);
-    const endRadius = Math.ceil(Math.hypot(maxDistX, maxDistY)) + 24;
+    const endRadius = Math.ceil(Math.hypot(maxDistX, maxDistY)) + 4;
 
     const commitThemeChange = () => {
+      themeRef.current = nextTheme;
       setThemeState(nextTheme);
       setResolvedTheme(nextResolved);
       applyThemeToDOM(nextResolved);
@@ -218,7 +223,15 @@ export function ThemeProvider({ children }) {
     //    - To Dark:  old snapshot contracts IN to button (endRadius -> 0)
     if (typeof document !== "undefined" && typeof document.startViewTransition === "function") {
       const root = document.documentElement;
-      root.classList.add("theme-transitioning");
+
+      if (activeTransitionRef.current) {
+        try {
+          activeTransitionRef.current.skipTransition();
+        } catch (_) {}
+        activeTransitionRef.current = null;
+      }
+
+      root.classList.remove("theme-to-light", "theme-to-dark");
       root.classList.add(isNextLight ? "theme-to-light" : "theme-to-dark");
 
       const transition = document.startViewTransition(() => {
@@ -226,6 +239,8 @@ export function ThemeProvider({ children }) {
           commitThemeChange();
         });
       });
+
+      activeTransitionRef.current = transition;
 
       transition.ready
         .then(() => {
@@ -242,10 +257,8 @@ export function ThemeProvider({ children }) {
           document.documentElement.animate(
             { clipPath },
             {
-              duration: isNextLight ? 650 : 580,
-              easing: isNextLight
-                ? "cubic-bezier(0.22, 1, 0.36, 1)"
-                : "cubic-bezier(0.35, 0, 0.15, 1)",
+              duration: 480,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               fill: "forwards",
               pseudoElement: isNextLight
                 ? "::view-transition-new(root)"
@@ -256,7 +269,10 @@ export function ThemeProvider({ children }) {
         .catch(() => {});
 
       transition.finished.finally(() => {
-        root.classList.remove("theme-transitioning", "theme-to-light", "theme-to-dark");
+        if (activeTransitionRef.current === transition) {
+          activeTransitionRef.current = null;
+        }
+        root.classList.remove("theme-to-light", "theme-to-dark");
       });
       return;
     }

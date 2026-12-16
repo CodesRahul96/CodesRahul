@@ -117,8 +117,6 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-  will-change: clip-path;
-  contain: paint;
 }
 
 ::view-transition-old(root) {
@@ -140,14 +138,6 @@ html.theme-to-light::view-transition-new(root) {
 html::view-transition {
   position: fixed;
   inset: 0;
-}
-
-html.theme-transitioning,
-html.theme-transitioning body,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition: none !important;
 }
 
 @keyframes theme-circle-expand {

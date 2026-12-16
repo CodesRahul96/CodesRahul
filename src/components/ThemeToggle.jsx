@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { FaSun, FaMoon, FaDesktop } from "react-icons/fa";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme, getNextTheme } from "../context/ThemeContext";
 
 export default function ThemeToggle({ className = "" }) {
   const { toggleTheme, theme, resolvedTheme, mounted } = useTheme();
@@ -13,29 +13,30 @@ export default function ThemeToggle({ className = "" }) {
     toggleTheme({ element: buttonRef.current });
   };
 
+  const formatModeName = (mode) => {
+    if (mode === "system") return "System (Auto)";
+    return mode === "dark" ? "Dark" : "Light";
+  };
+
   const getLabelAndTitle = () => {
     if (!mounted) {
       return {
         label: "Switch theme mode",
-        title: "Theme: System (Auto) — Next: Dark",
+        title: "Theme: System (Auto)",
       };
     }
+    const nextMode = formatModeName(getNextTheme(theme));
     if (theme === "system") {
       const activeText = resolvedTheme === "dark" ? "Dark" : "Light";
       return {
-        label: `Current theme: System Auto (${activeText}). Click to switch to Dark theme.`,
-        title: `Theme: System (${activeText}) — Next: Dark`,
+        label: `Current theme: System Auto (${activeText}). Click to switch to ${nextMode} theme.`,
+        title: `Theme: System (${activeText}) — Next: ${nextMode}`,
       };
     }
-    if (theme === "dark") {
-      return {
-        label: "Current theme: Dark. Click to switch to Light theme.",
-        title: "Theme: Dark — Next: Light",
-      };
-    }
+    const currentText = theme === "dark" ? "Dark" : "Light";
     return {
-      label: "Current theme: Light. Click to switch to System Auto theme.",
-      title: "Theme: Light — Next: System (Auto)",
+      label: `Current theme: ${currentText}. Click to switch to ${nextMode} theme.`,
+      title: `Theme: ${currentText} — Next: ${nextMode}`,
     };
   };
 
