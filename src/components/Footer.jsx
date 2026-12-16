@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { NAV_LINKS, CV_LOCAL_PATH, CV_FILENAME } from "../constants";
+import { NAV_LINKS } from "../constants";
+import DownloadCvButton from "./DownloadCvButton";
 
 function Footer() {
   return (
@@ -58,13 +59,7 @@ function Footer() {
               </li>
             ))}
             <li>
-              <a
-                href={CV_LOCAL_PATH}
-                download={CV_FILENAME}
-                className="text-sm text-mist transition-colors hover:text-chalk"
-              >
-                Download CV
-              </a>
+              <DownloadCvButton variant="link" />
             </li>
           </ul>
         </div>

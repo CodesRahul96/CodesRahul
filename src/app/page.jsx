@@ -5,7 +5,7 @@ import projectsData from "../data/projects.json";
 import ProjectCard from "../components/ProjectCard";
 import ContactStrip from "../components/ContactStrip";
 import heroPortrait from "../assets/rahul_hero_3d.png";
-import { CV_LOCAL_PATH, CV_FILENAME } from "../constants";
+import DownloadCvButton from "../components/DownloadCvButton";
 
 const flagshipProjects = [
   {
@@ -176,13 +176,7 @@ export default function Home() {
               >
                 View projects
               </Link>
-              <a
-                href={CV_LOCAL_PATH}
-                download={CV_FILENAME}
-                className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"
-              >
-                Download CV
-              </a>
+              <DownloadCvButton />
               <Link
                 href="/contact"
                 className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"

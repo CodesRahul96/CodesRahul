@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CV_LOCAL_PATH, CV_FILENAME } from "../constants";
+import DownloadCvButton from "./DownloadCvButton";
 
 export default function ContactStrip({
   title = "Have a product to build or a site to fix?",
@@ -23,13 +23,7 @@ export default function ContactStrip({
           >
             Get in touch
           </Link>
-          <a
-            href={CV_LOCAL_PATH}
-            download={CV_FILENAME}
-            className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"
-          >
-            Download CV
-          </a>
+          <DownloadCvButton />
           <a
             href="mailto:codesrahul96@gmail.com"
             className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"

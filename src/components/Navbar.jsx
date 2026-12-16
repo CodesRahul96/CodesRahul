@@ -3,8 +3,9 @@
 import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, CV_LOCAL_PATH, CV_FILENAME } from "../constants";
+import { NAV_LINKS } from "../constants";
 import ThemeToggle from "./ThemeToggle";
+import DownloadCvButton from "./DownloadCvButton";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -67,13 +68,7 @@ const Navbar = () => {
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <a
-            href={CV_LOCAL_PATH}
-            download={CV_FILENAME}
-            className="inline-flex h-10 shrink-0 items-center rounded-full border border-edge px-4 text-sm font-medium text-chalk transition-colors duration-200 hover:border-chalk/40"
-          >
-            Download CV
-          </a>
+          <DownloadCvButton variant="compact" />
           <Link
             href="/contact"
             className="inline-flex h-10 shrink-0 items-center rounded-full bg-acid px-5 text-sm font-medium text-[#08080A] transition-colors duration-200 hover:bg-acid/90"
@@ -138,14 +133,7 @@ const Navbar = () => {
             })}
           </nav>
           <div className="mt-4 flex flex-col gap-2.5">
-            <a
-              href={CV_LOCAL_PATH}
-              download={CV_FILENAME}
-              onClick={() => setIsOpen(false)}
-              className="flex h-11 w-full items-center justify-center rounded-full border border-edge text-sm font-medium text-chalk"
-            >
-              Download CV
-            </a>
+            <DownloadCvButton variant="full" onDownload={() => setIsOpen(false)} />
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}

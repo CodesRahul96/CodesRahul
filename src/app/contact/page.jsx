@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 import { sendEmail } from "../../actions/sendEmail";
-import { CV_LOCAL_PATH, CV_FILENAME } from "../../constants";
+import DownloadCvButton from "../../components/DownloadCvButton";
 
 function ContactContent() {
   const searchParams = useSearchParams();
@@ -189,13 +189,7 @@ function ContactContent() {
               >
                 {copiedEmail ? "Email copied" : "Copy email address"}
               </button>
-              <a
-                href={CV_LOCAL_PATH}
-                download={CV_FILENAME}
-                className="inline-flex h-10 items-center rounded-full border border-edge px-4 text-sm text-chalk transition-colors hover:border-chalk/40"
-              >
-                Download CV
-              </a>
+              <DownloadCvButton variant="compact" />
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import ContactStrip from "../../components/ContactStrip";
-import { CV_LOCAL_PATH, CV_FILENAME } from "../../constants";
+import DownloadCvButton from "../../components/DownloadCvButton";
 
 export const metadata = {
   title: "About Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer | Pune",
@@ -146,13 +146,7 @@ export default function About() {
               >
                 Get in touch
               </Link>
-              <a
-                href={CV_LOCAL_PATH}
-                download={CV_FILENAME}
-                className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors hover:border-chalk/40"
-              >
-                Download CV
-              </a>
+              <DownloadCvButton />
             </div>
           </div>
 
