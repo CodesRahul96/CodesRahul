@@ -155,47 +155,13 @@ export function ThemeProvider({ children }) {
   };
 
   /**
-   * Smooth 3-state circular reveal toggle:
+   * Smooth 3-state theme toggle with GPU-composited crossfade:
    * Cycles System -> Opposite -> Remaining -> System
    */
-  const toggleTheme = (options) => {
+  const toggleTheme = () => {
     const currentResolved = resolveAppearance(themeRef.current);
     const nextTheme = getNextTheme(themeRef.current);
     const nextResolved = resolveAppearance(nextTheme);
-    const isNextLight = nextResolved === "light";
-
-    // 1. Calculate physical click coordinates (x, y)
-    let x = typeof window !== "undefined" ? window.innerWidth / 2 : 0;
-    let y = typeof window !== "undefined" ? window.innerHeight / 2 : 0;
-
-    let targetEl = null;
-    if (options && options.element) {
-      targetEl = options.element;
-    } else if (options && options.currentTarget) {
-      targetEl = options.currentTarget;
-    } else if (options && options.target && options.target.closest) {
-      targetEl = options.target.closest("button") || options.target;
-    } else if (typeof document !== "undefined") {
-      targetEl = document.querySelector("[data-theme-toggle]");
-    }
-
-    if (targetEl && typeof targetEl.getBoundingClientRect === "function") {
-      const rect = targetEl.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      }
-    } else if (options && typeof options.clientX === "number" && typeof options.clientY === "number") {
-      x = options.clientX;
-      y = options.clientY;
-    }
-
-    // 2. Compute radius needed to fully sweep the viewport
-    const vw = typeof window !== "undefined" ? Math.max(window.innerWidth, document.documentElement.clientWidth || 0) : 0;
-    const vh = typeof window !== "undefined" ? Math.max(window.innerHeight, document.documentElement.clientHeight || 0) : 0;
-    const maxDistX = Math.max(x, vw - x);
-    const maxDistY = Math.max(y, vh - y);
-    const endRadius = Math.ceil(Math.hypot(maxDistX, maxDistY)) + 4;
 
     const commitThemeChange = () => {
       themeRef.current = nextTheme;
@@ -208,7 +174,7 @@ export function ThemeProvider({ children }) {
       } catch (_) {}
     };
 
-    // 3. Instant switch when appearance doesn't change or reduced-motion is preferred
+    // Instant switch when appearance doesn't change or reduced-motion is preferred
     if (
       currentResolved === nextResolved ||
       (typeof window !== "undefined" &&
@@ -218,21 +184,14 @@ export function ThemeProvider({ children }) {
       return;
     }
 
-    // 4. Bidirectional Circular View Transitions API (Chromium, Safari 18+)
-    //    - To Light: new snapshot expands OUT from button (0 -> endRadius)
-    //    - To Dark:  old snapshot contracts IN to button (endRadius -> 0)
+    // Native GPU crossfade via View Transitions API
     if (typeof document !== "undefined" && typeof document.startViewTransition === "function") {
-      const root = document.documentElement;
-
       if (activeTransitionRef.current) {
         try {
           activeTransitionRef.current.skipTransition();
         } catch (_) {}
         activeTransitionRef.current = null;
       }
-
-      root.classList.remove("theme-to-light", "theme-to-dark");
-      root.classList.add(isNextLight ? "theme-to-light" : "theme-to-dark");
 
       const transition = document.startViewTransition(() => {
         flushSync(() => {
@@ -242,72 +201,12 @@ export function ThemeProvider({ children }) {
 
       activeTransitionRef.current = transition;
 
-      transition.ready
-        .then(() => {
-          const clipPath = isNextLight
-            ? [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ]
-            : [
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-                `circle(0px at ${x}px ${y}px)`,
-              ];
-
-          document.documentElement.animate(
-            { clipPath },
-            {
-              duration: 620,
-              easing: "cubic-bezier(0.35, 0, 0.15, 1)",
-              fill: "forwards",
-              pseudoElement: isNextLight
-                ? "::view-transition-new(root)"
-                : "::view-transition-old(root)",
-            }
-          );
-        })
-        .catch(() => {});
-
       transition.finished.finally(() => {
         if (activeTransitionRef.current === transition) {
           activeTransitionRef.current = null;
         }
-        root.classList.remove("theme-to-light", "theme-to-dark");
       });
       return;
-    }
-
-    // 5. Bidirectional CSS ripple fallback (Firefox, legacy browsers)
-    if (typeof document !== "undefined") {
-      try {
-        const ripple = document.createElement("div");
-        ripple.className = `theme-ripple ${isNextLight ? "theme-ripple--expand" : "theme-ripple--contract"}`;
-        const diameter = endRadius * 2.4;
-        ripple.style.width = `${diameter}px`;
-        ripple.style.height = `${diameter}px`;
-        ripple.style.left = `${x - diameter / 2}px`;
-        ripple.style.top = `${y - diameter / 2}px`;
-
-        if (isNextLight) {
-          ripple.style.backgroundColor = "#FAF9F6";
-          document.body.appendChild(ripple);
-          setTimeout(() => {
-            commitThemeChange();
-          }, 280);
-          setTimeout(() => {
-            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
-          }, 680);
-        } else {
-          // Commit dark underneath immediately, then contract the old light overlay inward
-          ripple.style.backgroundColor = "#FAF9F6";
-          document.body.appendChild(ripple);
-          commitThemeChange();
-          setTimeout(() => {
-            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
-          }, 600);
-        }
-        return;
-      } catch (_) {}
     }
 
     commitThemeChange();
