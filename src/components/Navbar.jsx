@@ -21,9 +21,18 @@ const Navbar = () => {
         <Link
           href="/"
           prefetch={true}
-          className="shrink-0 font-serif text-lg font-semibold text-chalk"
+          className="inline-flex shrink-0 items-center gap-2.5 font-serif text-lg font-semibold text-chalk"
         >
-          CodesRahul<span className="text-acidText">.</span>
+          <img
+            src="/logo.svg"
+            alt="CodesRahul logo"
+            width={24}
+            height={24}
+            className="h-6 w-6 shrink-0"
+          />
+          <span>
+            CodesRahul<span className="text-acidText">.</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}

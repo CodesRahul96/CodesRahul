@@ -2,12 +2,17 @@ export default function manifest() {
   return {
     name: 'Rahul Misal — CodesRahul',
     short_name: 'CodesRahul',
-    description: 'Portfolio & Software Engineering Services of Rahul Misal — Full Stack & Android Developer in Pune, India.',
+    description: 'Portfolio & Engineering Services of Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer in Pune, India.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#050508',
-    theme_color: '#f59e0b',
+    background_color: '#08080A',
+    theme_color: '#C7F464',
     icons: [
+      {
+        src: '/logo.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
+      },
       {
         src: '/icon-192.png',
         sizes: '192x192',

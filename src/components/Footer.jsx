@@ -9,8 +9,20 @@ function Footer() {
     <footer className="border-t border-edge bg-panel">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.5fr_1fr_1fr] md:px-10 md:py-16">
         <div className="space-y-4">
-          <Link href="/" className="font-serif text-xl font-semibold text-chalk">
-            CodesRahul<span className="text-acidText">.</span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 font-serif text-xl font-semibold text-chalk"
+          >
+            <img
+              src="/logo.svg"
+              alt="CodesRahul logo"
+              width={24}
+              height={24}
+              className="h-6 w-6 shrink-0"
+            />
+            <span>
+              CodesRahul<span className="text-acidText">.</span>
+            </span>
           </Link>
           <p className="max-w-sm text-sm leading-relaxed text-mist">
             Full stack developer and Android engineer based in Pune, India. Building Next.js web platforms, native Kotlin apps, and search-ready storefronts.

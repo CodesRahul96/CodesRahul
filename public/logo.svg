@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" zoomAndPan="magnify" viewBox="0 0 375 374.999991" height="500" preserveAspectRatio="xMidYMid meet" version="1.0"><defs><g/></defs><g fill="#ffbd59" fill-opacity="1"><g transform="translate(14.966126, 260.103084)"><g><path d="M 111.84375 -54.625 L 111.84375 -25.5625 L 9.84375 -66.5 L 9.84375 -93.625 L 111.84375 -134.5625 L 111.84375 -105.625 L 47.609375 -81.3125 L 47.609375 -78.9375 Z M 111.84375 -54.625 "/></g></g><g transform="translate(139.699903, 260.103084)"><g><path d="M 30.421875 23.640625 L 0.671875 23.640625 L 62.3125 -174.828125 L 92.15625 -174.828125 Z M 30.421875 23.640625 "/></g></g><g transform="translate(236.840713, 260.103084)"><g><path d="M 114.671875 -66.5 L 12.671875 -25.5625 L 12.671875 -54.625 L 77.015625 -78.9375 L 77.015625 -81.3125 L 12.671875 -105.625 L 12.671875 -134.5625 L 114.671875 -93.625 Z M 114.671875 -66.5 "/></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#08080A" />
+  <rect x="12" y="12" width="488" height="488" rx="84" fill="none" stroke="#24262B" stroke-width="8" />
+  <!-- Left bracket < -->
+  <path
+    d="M196 172 L104 256 L196 340"
+    fill="none"
+    stroke="#F2F1EC"
+    stroke-width="34"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Right bracket > -->
+  <path
+    d="M316 172 L408 256 L316 340"
+    fill="none"
+    stroke="#F2F1EC"
+    stroke-width="34"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Acid-lime center slash / -->
+  <line
+    x1="286"
+    y1="146"
+    x2="226"
+    y2="366"
+    stroke="#C7F464"
+    stroke-width="34"
+    stroke-linecap="square"
+  />
+  <!-- Acid-lime dot accent -->
+  <circle cx="426" cy="426" r="18" fill="#C7F464" />
+</svg>
