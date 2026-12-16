@@ -222,7 +222,9 @@ function ContactContent() {
                   >
                     <option value="Full-Stack Web Platforms">Full-Stack Web Platforms</option>
                     <option value="Native Android Development">Native Android Development</option>
-                    <option value="Technical SEO & Performance">Technical SEO &amp; Performance</option>
+                    <option value="Digital Marketing & SEO/AEO">Digital Marketing &amp; SEO/AEO</option>
+                    <option value="DevOps & CI/CD Automation">DevOps &amp; CI/CD Automation</option>
+                    <option value="Technical Writing / Collaboration">Technical Writing / Collaboration</option>
                     <option value="Full-Time Engineering Role">Full-Time Engineering Role</option>
                     <option value="General Enquiry">General Enquiry</option>
                   </select>

@@ -4,9 +4,18 @@ import ContactStrip from "../../components/ContactStrip";
 import { CV_LOCAL_PATH, CV_FILENAME } from "../../constants";
 
 export const metadata = {
-  title: "About Rahul Misal — Full Stack Developer & Freelancer in Pune, India",
+  title: "About Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer | Pune",
   description:
-    "Learn about Rahul Misal (CodesRahul) — Full Stack Software Engineer, Freelancer & Native Android Developer based in Pune, Maharashtra, India.",
+    "Rahul Misal (CodesRahul) — Full Stack Developer, Native Android Engineer, Technical SEO/AEO/GEO & Digital Marketing Specialist, DevOps CI/CD Engineer, and Tech Blogger in Pune, India.",
+  alternates: {
+    canonical: "https://www.codesrahul.in/about",
+  },
+  openGraph: {
+    title: "About Rahul Misal — Full Stack, Android, SEO & DevOps Engineer",
+    description:
+      "2.5+ years building Next.js/MERN platforms, Kotlin Android apps, automated CI/CD pipelines, and search-optimized growth systems.",
+    url: "https://www.codesrahul.in/about",
+  },
 };
 
 const stats = [
@@ -45,17 +54,30 @@ const stackGroups = [
     ],
   },
   {
-    title: "Infrastructure and search",
+    title: "DevOps & CI/CD",
     items: [
+      "GitHub Actions",
+      "Docker",
+      "Linux & Bash",
+      "Nginx",
+      "Cloudflare DNS / CDN",
+      "Vercel & Netlify",
       "MongoDB",
       "PostgreSQL / Neon",
-      "Supabase",
-      "Docker",
-      "Git & GitHub",
-      "Vercel / Netlify / Cloudflare",
+      "HSTS & CSP",
+    ],
+  },
+  {
+    title: "SEO, AEO & Marketing",
+    items: [
+      "Technical SEO",
+      "AEO & GEO (llms.txt)",
       "Schema.org JSON-LD",
       "Core Web Vitals",
-      "HSTS & CSP",
+      "Google Search Console",
+      "GA4 & GTM",
+      "Google Merchant Feeds",
+      "Technical Blogging (Blogsify)",
     ],
   },
 ];
@@ -63,10 +85,17 @@ const stackGroups = [
 const timeline = [
   {
     period: "2023 — Present",
-    title: "Full Stack Software Engineer",
+    title: "Full Stack, Android, DevOps & SEO Engineer",
     org: "Freelance & Independent Products",
     detail:
-      "Designing and shipping Next.js platforms, MERN web apps, native Kotlin Android apps, and technical SEO audits with 95+ Lighthouse scores.",
+      "Shipping Next.js and MERN web platforms, Kotlin Android apps, Docker/GitHub Actions CI/CD pipelines, and technical SEO/AEO audits with 95+ Lighthouse scores.",
+  },
+  {
+    period: "2024 — Present",
+    title: "Technical Blogger & Founder",
+    org: "Blogsify (blogsify.indevs.in)",
+    detail:
+      "Writing code-backed tutorials and architecture guides covering Next.js, MERN stack, Android Kotlin, Linux systems, and technical SEO.",
   },
   {
     period: "2017 — 2020",
@@ -107,7 +136,7 @@ export default function About() {
               Rahul Misal.
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-mist md:text-lg">
-              Full stack web developer, technical SEO specialist, and Android engineer based in Pune, Maharashtra, India. I focus on fast, maintainable products across web, mobile, and Linux desktop.
+              Full stack web developer, native Android engineer, technical SEO/AEO/GEO &amp; digital marketing specialist, DevOps CI/CD engineer, and tech blogger based in Pune, India.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -147,7 +176,7 @@ export default function About() {
             Stack and tools.
           </h2>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {stackGroups.map((group) => (
               <div key={group.title} className="border-t border-edge pt-5">
                 <h3 className="font-serif text-xl font-semibold text-chalk">{group.title}</h3>

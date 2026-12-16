@@ -1,32 +1,40 @@
-# Rahul Misal (CodesRahul) — Software Engineer & Technical SEO Specialist
+# Rahul Misal (CodesRahul) — Full Stack, Android, Technical SEO & DevOps Engineer
 
-> Authoritative profile and machine-readable index for Rahul Misal, Full Stack Software Engineer, Technical SEO Specialist, and Android Developer based in Pune, Maharashtra, India.
+> Authoritative machine-readable profile for Rahul Misal (CodesRahul), Full Stack Developer, Native Android App Developer, Technical SEO / AEO / GEO & Digital Marketing Specialist, DevOps CI/CD Engineer, and Technical Blogger based in Pune, Maharashtra, India.
 
 ## Executive Summary
 - **Name**: Rahul Misal
-- **Professional Brand**: CodesRahul
-- **Primary Roles**: Full Stack Developer (Next.js/React/Node.js), Technical SEO & Core Web Vitals Specialist, Native Android App Developer (Kotlin)
-- **Location**: Pune, Maharashtra, India (Available for full-time on-site/hybrid roles in Pune, freelance contracts, and remote engineering worldwide)
-- **Experience**: 2.5+ years of production full-stack engineering and independent consulting
+- **Brand**: CodesRahul
+- **Primary Roles**:
+  - Full Stack Developer (Next.js 15, React, Node.js, TypeScript, MERN, PostgreSQL)
+  - Native Android App Developer (Kotlin, Jetpack Compose, Compose Multiplatform, libmpv)
+  - Technical SEO, AEO, GEO & Digital Marketing Specialist (Schema.org JSON-LD, Core Web Vitals, GA4, GTM, GSC)
+  - DevOps & CI/CD Engineer (GitHub Actions, Docker, Linux, Nginx, Cloudflare DNS/CDN/SSL, Vercel/Netlify)
+  - Technical Blogger (Author on Blogsify: https://blogsify.indevs.in/)
+- **Location**: Pune, Maharashtra, India (IN-MH, 18.5204;73.8567) — Available for on-site roles in Pune and remote engineering worldwide.
+- **Experience**: 2.5+ years of production engineering and independent consulting.
 - **Official Website**: https://www.codesrahul.in
+- **Tech Blog**: https://blogsify.indevs.in/
 - **Email**: codesrahul96@gmail.com
 - **WhatsApp / Phone**: +91 88051 59425
 - **GitHub**: https://github.com/CodesRahul96
 - **LinkedIn**: https://linkedin.com/in/codesrahul
 
-## Core Engineering Domains & Specializations
-1. **Full Stack Web Engineering**: Next.js 14/15 (App Router, Server Actions, ISR, SSG), React 18/19, Node.js, Express, MongoDB, PostgreSQL, Supabase, Tailwind CSS, REST APIs, WebSockets (Socket.IO).
-2. **Technical SEO & Web Performance**: Structured Schema.org microdata (JSON-LD), Core Web Vitals profiling (LCP < 1.5s, INP < 50ms, CLS < 0.05), Google Search Console crawl audit remediation, programmatic SEO architecture, achieving #1 organic rankings on Google Search.
-3. **E-Commerce & Storefront Solutions**: Shopify theme development & bug fixing, headless e-commerce architectures, Google Merchant structured product data, checkout flow optimization.
-4. **Native Android Development**: Kotlin, Jetpack Compose, Material You UI, MVVM architecture, hardware-accelerated media rendering with MPV/libmpv.
+## Core Engineering Domains
+1. **Full Stack Web Engineering**: Next.js 14/15 (App Router, Server Actions, ISR, SSG), React 18/19, TypeScript, Node.js, Express, MongoDB, PostgreSQL/Neon, Supabase, Tailwind CSS, REST APIs, Socket.IO WebSockets, Stripe/Razorpay webhooks.
+2. **Native Android & Multiplatform**: Kotlin, Jetpack Compose, Compose Multiplatform (Android + Desktop), Material 3, Room DB, MVVM, Hilt, hardware-accelerated media playback with libmpv and ExoPlayer.
+3. **Technical SEO, AEO, GEO & Digital Marketing**: Structured Schema.org JSON-LD microdata, `llms.txt` AI answer-engine indexing, Core Web Vitals optimization (LCP < 1.5s, INP < 50ms, CLS < 0.05), Google Search Console crawl remediation, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Merchant product feeds, and conversion funnel optimization.
+4. **DevOps, Cloud & CI/CD**: Automated GitHub Actions build/test/deploy pipelines, Docker containerization, Linux server administration, Nginx reverse proxy, Cloudflare DNS/CDN/SSL, Vercel & Netlify deployments, and strict HTTP security headers (HSTS Preload, CSP).
+5. **Technical Blogging**: Publishing practical engineering tutorials, system architecture notes, and SEO/DevOps breakdowns on Blogsify (https://blogsify.indevs.in/).
 
-## Verified Flagship Projects & Client Work
-- **UdemyWala** (https://udemywala.xyz/): High-performance course & coupon discovery platform. Ranked #1 globally on Google Search for high-intent queries with rich Schema.org microdata, dynamic sitemaps, and enterprise security headers (HSTS Preload, Content Security Policy).
-- **TaskFlow** (https://taskflow.indevs.in/): Real-time collaborative enterprise Kanban workspace with instant WebSocket state updates via Socket.IO, JWT + OAuth authentication, and draggable card architecture.
-- **Blogsify** (https://blogsify.indevs.in/): Full-featured MERN stack blogging platform with secure JWT authentication, rich text editing, and real-time interaction.
-- **PlayNox Player** (https://github.com/CodesRahul96/PlayNox.git): Native Android video player engineered in Kotlin with Jetpack Compose, libmpv hardware decoding, dynamic color theming, and gesture playback.
+## Verified Flagship Projects
+- **UdemyWala** (https://udemywala.xyz/): High-performance course & coupon discovery platform built with Next.js 15, TypeScript, Schema.org microdata, dynamic sitemaps, HSTS/CSP, and SWR caching. Ranked #1 on Google Search for high-intent queries.
+- **TaskFlow** (https://taskflow.indevs.in/): Real-time collaborative Kanban workspace with Socket.IO WebSockets, JWT + Google OAuth, and role-based access control.
+- **Blogsify** (https://blogsify.indevs.in/): Self-built MERN stack technical blogging platform with JWT auth, rich text publishing, and SEO-ready article routing.
+- **Renewo** (https://github.com/CodesRahul96/Renewo_App): Cross-platform subscription and budget tracker built with Kotlin, Compose Multiplatform, Room DB, and Supabase.
+- **OMEN Space for Linux** (https://github.com/CodesRahul96/omen-space): Open-source Rust and GTK4 hardware control center and kernel driver integration for HP Omen/Victus laptops.
 
-## Service Offerings & Engagement Models
-- **Full-Time Engineering Roles**: Frontend Engineer, Full Stack Developer, Technical SEO Engineer.
-- **Contract & Freelance Deliverables**: End-to-end web applications, technical SEO audits, page speed & Core Web Vitals remediation, Shopify fixes.
-- **Location Availability**: Immediate availability for Deccan, Baner, Hinjewadi, Kharadi, and Pune metro, as well as remote engagements globally.
+## Service Offerings & Availability
+- **Full-Time Roles**: Full Stack Engineer, Frontend Engineer, Android Developer, Technical SEO / DevOps Engineer.
+- **Contract & Freelance**: Custom Next.js/MERN builds, Kotlin Android apps, Technical SEO/AEO/GEO audits, GA4/GTM setup, Docker/GitHub Actions CI/CD pipelines.
+- **Availability**: Immediate joiner for Pune (Deccan, Baner, Hinjewadi, Kharadi) and remote teams globally.

@@ -3,9 +3,18 @@ import Link from "next/link";
 import ContactStrip from "../../components/ContactStrip";
 
 export const metadata = {
-  title: "Services — Full Stack, Android & Technical SEO",
+  title: "Services — Full Stack, Android, Technical SEO, DevOps CI/CD & Digital Marketing",
   description:
-    "Full stack Next.js and MERN web development, native Kotlin Android apps, and technical SEO & Core Web Vitals optimization in Pune and worldwide.",
+    "Full stack Next.js and MERN web development, native Kotlin Android apps, Technical SEO/AEO/GEO, digital marketing analytics, DevOps CI/CD pipelines, and technical blogging.",
+  alternates: {
+    canonical: "https://www.codesrahul.in/services",
+  },
+  openGraph: {
+    title: "Services — Full Stack, Android, Technical SEO & DevOps CI/CD | CodesRahul",
+    description:
+      "Production engineering across Next.js, Kotlin Android, Technical SEO/AEO/GEO, GA4/GTM digital marketing, and GitHub Actions/Docker CI/CD.",
+    url: "https://www.codesrahul.in/services",
+  },
 };
 
 const services = [
@@ -43,19 +52,49 @@ const services = [
   },
   {
     num: "03",
-    slug: "Technical SEO & Performance",
-    title: "Technical SEO & Core Web Vitals",
+    slug: "Digital Marketing & SEO/AEO",
+    title: "Technical SEO, AEO, GEO & Digital Marketing",
     summary:
-      "Deep technical audits, structured JSON-LD microdata, crawl budget cleanup, and Core Web Vitals tuning (LCP, INP, CLS) to turn slow sites into fast, search-ready products.",
+      "Crawl architecture audits, Schema.org JSON-LD, AI answer-engine indexing (llms.txt), Core Web Vitals tuning (95+ score), and GA4/GTM conversion tracking to drive measurable organic growth.",
     deliverables: [
-      "Schema.org JSON-LD (Product, FAQ, Org)",
-      "Core Web Vitals speed tuning (95+ score)",
-      "Dynamic XML sitemaps & robots.txt",
-      "Google Search Console error resolution",
-      "HSTS, CSP & edge caching headers",
-      "Vercel, Netlify, Cloudflare & GoDaddy setup",
+      "Schema.org JSON-LD (Person, Product, FAQ)",
+      "AEO & GEO optimization (llms.txt, AI bots)",
+      "Core Web Vitals tuning (LCP < 1.5s, CLS < 0.05)",
+      "GA4, Google Tag Manager & Search Console",
+      "Dynamic XML sitemaps, canonicals & robots.txt",
+      "Shopify Liquid fixes & Merchant product feeds",
     ],
-    fit: "Good fit when your existing React, Next.js, or Shopify site is losing organic traffic due to slow loads, hydration bugs, or missing metadata.",
+    fit: "Good fit when your Next.js, React, or Shopify site needs stronger Google rankings, AI search visibility, or accurate conversion attribution.",
+  },
+  {
+    num: "04",
+    slug: "DevOps & CI/CD Automation",
+    title: "DevOps, Cloud & CI/CD Automation",
+    summary:
+      "Automated build, lint, test, and zero-downtime deployment pipelines using GitHub Actions, Docker, Linux servers, Nginx, and Cloudflare edge security.",
+    deliverables: [
+      "GitHub Actions CI/CD build & deploy workflows",
+      "Dockerfiles & multi-container compose setups",
+      "Linux VPS, Nginx reverse proxy & SSL/TLS",
+      "Cloudflare DNS, CDN caching, HSTS & CSP",
+      "Vercel, Netlify & Neon/Supabase provisioning",
+      "Environment secrets & automated backups",
+    ],
+    fit: "Good fit when you want reliable, repeatable deployments, faster release cycles, and hardened production infrastructure.",
+  },
+  {
+    num: "05",
+    slug: "Technical Writing / Collaboration",
+    title: "Technical Blogging & Developer Content",
+    summary:
+      "Clear, code-backed engineering articles, system architecture breakdowns, and developer documentation—published regularly on Blogsify.",
+    deliverables: [
+      "Deep-dive Next.js, MERN & Kotlin tutorials",
+      "SEO-structured technical documentation",
+      "Architecture decision records & API guides",
+      "Production post-mortems & benchmarks",
+    ],
+    fit: "Good fit for developer-focused products that need credible, non-generic technical content written by an active engineer.",
   },
 ];
 

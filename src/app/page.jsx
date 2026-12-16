@@ -77,14 +77,26 @@ const focusAreas = [
   },
   {
     num: "03",
-    title: "Technical SEO and performance",
+    title: "Technical SEO, AEO & digital marketing",
     summary:
-      "Auditing crawl architecture, structured JSON-LD microdata, Core Web Vitals, and HTTP security headers so products rank organically and load cleanly.",
+      "Auditing crawl architecture, Schema.org JSON-LD, Core Web Vitals, AI answer-engine indexing (AEO/GEO), and GA4/GTM conversion tracking so products rank organically and convert.",
     points: [
-      "Schema.org JSON-LD microdata",
+      "Schema.org JSON-LD & llms.txt",
       "Core Web Vitals (LCP, INP, CLS)",
-      "Dynamic sitemaps & canonicals",
-      "HSTS, CSP & Vercel/Cloudflare",
+      "GA4, GTM & Search Console",
+      "Merchant feeds & growth funnels",
+    ],
+  },
+  {
+    num: "04",
+    title: "DevOps, CI/CD & technical blogging",
+    summary:
+      "Automating build and deployment pipelines with GitHub Actions and Docker, hardening Linux/Cloudflare servers, and publishing practical engineering guides on Blogsify.",
+    points: [
+      "GitHub Actions CI/CD pipelines",
+      "Docker & Linux / Nginx setup",
+      "Cloudflare DNS, CDN & HSTS/CSP",
+      "Engineering articles on Blogsify",
     ],
   },
 ];
@@ -93,7 +105,7 @@ const stats = [
   { label: "Years experience", value: "2.5+" },
   { label: "Projects shipped", value: `${projectsData.length}+` },
   { label: "Core stack", value: "MERN + Kotlin" },
-  { label: "Search work", value: "Technical SEO" },
+  { label: "Infrastructure", value: "CI/CD + SEO" },
 ];
 
 const coreSkills = [
@@ -109,25 +121,30 @@ const coreSkills = [
   "Jetpack Compose",
   "Socket.IO",
   "Docker",
+  "GitHub Actions",
+  "CI/CD",
+  "Cloudflare",
+  "GA4 & GTM",
   "Technical SEO",
+  "AEO / GEO",
 ];
 
 const faqs = [
   {
-    q: "Who is Rahul Misal (CodesRahul) and what services do you offer?",
-    a: "Full stack web developer, technical SEO specialist, and native Android engineer based in Pune, India. Available for Next.js/MERN platforms, Kotlin Android apps, Shopify modifications, and Core Web Vitals optimization.",
+    q: "Who is Rahul Misal (CodesRahul) and what roles do you cover?",
+    a: "Full stack web developer, native Android engineer, technical SEO/AEO/GEO & digital marketing specialist, DevOps CI/CD engineer, and tech blogger based in Pune, India.",
   },
   {
-    q: "What technologies do you specialize in?",
-    a: "Next.js 15, React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Tailwind CSS, and native Android (Kotlin, Jetpack Compose), backed by HSTS/CSP security headers and Schema.org SEO.",
+    q: "What technologies and DevOps CI/CD workflows do you specialize in?",
+    a: "Next.js 15, React, TypeScript, Node.js, MongoDB, PostgreSQL, and Kotlin/Jetpack Compose, paired with Docker, GitHub Actions CI/CD, Linux/Nginx, and Cloudflare CDN/SSL.",
   },
   {
-    q: "Do you provide Technical SEO and Core Web Vitals optimization?",
-    a: "Yes. Deep technical SEO audits, JSON-LD microdata, crawl budget cleanup, and Core Web Vitals tuning (LCP < 1.5s, CLS < 0.05, INP < 50ms) proven on UdemyWala and TaskFlow.",
+    q: "Do you handle Technical SEO, AEO/GEO, and Digital Marketing?",
+    a: "Yes. Schema.org JSON-LD, llms.txt for AI search engines, Core Web Vitals tuning (LCP < 1.5s, CLS < 0.05), GA4/GTM analytics, and Search Console audits proven on UdemyWala.",
   },
   {
-    q: "How can I hire Rahul Misal for a project or full-time role?",
-    a: "Use the Contact page, email codesrahul96@gmail.com, or message on WhatsApp at +91 88051 59425. Immediate joiner for full-time roles and freelance contracts.",
+    q: "Where do you publish technical blog posts and how can I hire you?",
+    a: "I write engineering breakdowns on Blogsify (blogsify.indevs.in). For hiring or projects, use the Contact page, email codesrahul96@gmail.com, or WhatsApp +91 88051 59425.",
   },
 ];
 
@@ -149,7 +166,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">
-              I build MERN and Next.js platforms, native Kotlin apps, and search-ready interfaces for teams in Pune and worldwide.
+              I build MERN and Next.js platforms, native Kotlin Android apps, automated CI/CD pipelines, and search-optimized growth systems—and write about it on Blogsify.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -285,7 +302,7 @@ export default function Home() {
               What I focus on.
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-mist">
-              End-to-end engineering across frontend interfaces, backend APIs, native Android apps, and technical search optimization.
+              End-to-end engineering across web platforms, native Android apps, Technical SEO/AEO, DevOps CI/CD pipelines, and technical writing.
             </p>
             <div className="pt-2">
               <Link
