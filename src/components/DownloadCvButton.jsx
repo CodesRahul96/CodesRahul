@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { track } from "@vercel/analytics";
-import { CV_LOCAL_PATH, CV_FILENAME } from "../constants";
+import { CV_DOWNLOAD_URL, CV_FILENAME } from "../constants";
 
 export default function DownloadCvButton({
   variant = "default",
@@ -28,8 +28,9 @@ export default function DownloadCvButton({
   if (variant === "link") {
     return (
       <a
-        href={CV_LOCAL_PATH}
-        download={CV_FILENAME}
+        href={CV_DOWNLOAD_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         onClick={handleClick}
         title="Download Rahul Misal CV (PDF)"
         className={`inline-flex items-center gap-1.5 text-sm text-mist transition-colors hover:text-chalk ${className}`}
@@ -69,8 +70,9 @@ export default function DownloadCvButton({
 
   return (
     <a
-      href={CV_LOCAL_PATH}
-      download={CV_FILENAME}
+      href={CV_DOWNLOAD_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={handleClick}
       title="Download Rahul Misal CV (PDF)"
       aria-label="Download Rahul Misal CV as PDF"

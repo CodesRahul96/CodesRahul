@@ -831,7 +831,7 @@ export function generateAiResponse(userMessage, conversationHistory = []) {
         `• **Experience:** 3+ Years Building Production Systems\n` +
         `• **Education:** B.Sc. Computer Science (Savitribai Phule Pune University)\n` +
         `• **Key Strengths:** Scalable MERN Platforms, Kotlin/Jetpack Compose, Next.js 15, Technical SEO, Enterprise Web Security.\n\n` +
-        `You can view his complete journey, timeline, and education on the [About Page](/about), or contact him directly at [codesrahul96@gmail.com](mailto:${RAHUL_PROFILE.email}) for his official PDF resume.`,
+        `You can [View / Download his CV (PDF)](https://drive.google.com/file/d/16oAxK80kNl3fhIkWygchH43WMaMLLCxm/view?usp=sharing), explore his timeline on the [About Page](/about), or email [codesrahul96@gmail.com](mailto:${RAHUL_PROFILE.email}).`,
       suggestions: [
         "📖 View About Page",
         "🚀 View 20+ Shipped Projects",
