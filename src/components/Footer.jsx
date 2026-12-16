@@ -123,9 +123,17 @@ function Footer() {
       </div>
 
       <div className="border-t border-edge">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-sm text-mist sm:flex-row sm:items-center sm:justify-between md:px-10">
-          <span>© {new Date().getFullYear()} CodesRahul</span>
-          <span>Built with Next.js, React and Tailwind CSS</span>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-sm text-mist sm:flex-row sm:items-center sm:justify-between md:px-10">
+          <span>© {new Date().getFullYear()} Rahul Misal · CodesRahul</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>Engineered in Pune, India</span>
+            <a href="/sitemap.xml" className="transition-colors hover:text-chalk">
+              Sitemap
+            </a>
+            <a href="/llms.txt" className="transition-colors hover:text-chalk">
+              llms.txt
+            </a>
+          </div>
         </div>
       </div>
     </footer>

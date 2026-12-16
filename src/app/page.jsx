@@ -220,14 +220,18 @@ export default function Home() {
       </section>
 
       {/* Hairline Tech Stack Marquee */}
-      <section className="border-b border-edge bg-panel py-4 overflow-hidden select-none">
-        <div className="flex w-max animate-marquee">
-          {[...coreSkills, ...coreSkills, ...coreSkills].map((tech, idx) => (
-            <div key={idx} className="flex items-center gap-6 px-5 text-sm text-mist">
-              <span className="h-1.5 w-1.5 rounded-full bg-acid" />
-              <span className="font-medium tracking-tight text-chalk">{tech}</span>
+      <section className="border-b border-edge bg-panel py-4 select-none">
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+              {[...coreSkills, ...coreSkills].map((tech, idx) => (
+                <div key={idx} className="flex items-center gap-6 px-5 text-sm text-mist">
+                  <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+                  <span className="font-medium tracking-tight text-chalk">{tech}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
