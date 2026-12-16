@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { name: "Projects", path: "/projects" },
   { name: "Services", path: "/services" },
   { name: "About", path: "/about" },
+  { name: "Blog", path: "https://blogsify.indevs.in/", external: true },
   { name: "Contact", path: "/contact" },
 ];
 

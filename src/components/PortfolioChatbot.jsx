@@ -30,15 +30,15 @@ function CodeBlock({ language, code }) {
   };
 
   return (
-    <div className="my-2 rounded-xl bg-slate-950 text-slate-100 p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs border border-slate-800 shadow-inner group relative">
-      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800/80">
-        <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider select-none font-mono">
+    <div className="my-2 bg-night text-chalk p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs border border-edge group relative">
+      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-edge">
+        <span className="text-[10px] text-acidText font-semibold uppercase tracking-wider select-none font-mono">
           {language || "code"}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-[10px] font-mono text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 active:scale-95 transition-all touch-manipulation"
+          className="flex items-center gap-1.5 text-[10px] font-mono text-mist hover:text-chalk px-2 py-0.5 border border-edge bg-panel active:scale-95 transition-colors touch-manipulation"
           aria-label="Copy code snippet"
         >
           {copied ? (
@@ -631,8 +631,8 @@ export default function PortfolioChatbot() {
               setIsOpen(true);
               setIsMinimized(false);
             }}
-            className={`group relative flex items-center gap-2 sm:gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black shadow-[0_6px_28px_rgba(245,158,11,0.45)] hover:shadow-[0_8px_36px_rgba(245,158,11,0.65)] active:scale-95 transition-all duration-300 backdrop-blur-md cursor-grab active:cursor-grabbing ${
-              isDraggingButton ? "scale-105 shadow-[0_12px_40px_rgba(245,158,11,0.75)] ring-2 ring-amber-400 cursor-grabbing" : ""
+            className={`group relative flex items-center gap-2 sm:gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-acid hover:bg-acid/90 text-[#08080A] border border-acid transition-colors duration-200 cursor-grab active:cursor-grabbing ${
+              isDraggingButton ? "scale-105 ring-2 ring-acid/60 cursor-grabbing" : ""
             }`}
             role="button"
             tabIndex={0}
@@ -642,20 +642,19 @@ export default function PortfolioChatbot() {
 
             {/* Drag Handle Icon */}
             <span
-              className="text-black/50 group-hover:text-black/80 transition-colors"
+              className="text-[#08080A]/60 group-hover:text-[#08080A] transition-colors"
               title="Drag to reposition"
             >
               <FaGripVertical size={11} />
             </span>
 
             <div className="relative flex items-center justify-center">
-              <FaRobot className="text-base text-black group-hover:rotate-12 transition-transform duration-300" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 border border-white" />
+              <FaRobot className="text-base text-[#08080A]" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#08080A]" />
             </div>
 
-            <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase select-none">
-              Ask AI
+            <span className="text-xs font-medium tracking-tight select-none">
+              Ask Assistant
             </span>
           </div>
         </aside>
@@ -678,76 +677,69 @@ export default function PortfolioChatbot() {
           }`}
         >
           <div
-            className="w-full h-full rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.8)] bg-white/95 dark:bg-[#0c0d14]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden animate-fadeIn"
+            className="w-full h-full bg-panel border border-edge flex flex-col overflow-hidden animate-fadeIn"
             role="dialog"
             aria-modal="true"
-            aria-label="CodesRahul AI Assistant Dialog"
+            aria-label="CodesRahul Assistant Dialog"
           >
             {/* Header with Corner Docking Switcher */}
-            <div className="flex items-center justify-between px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.02] shrink-0">
-              <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="relative w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-black font-black text-xs shadow-md shrink-0">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-edge bg-night shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="relative w-8 h-8 bg-acid flex items-center justify-center text-[#08080A] font-serif font-bold text-xs shrink-0">
                   R
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-night" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold font-mono text-slate-900 dark:text-white flex items-center gap-1.5 leading-none">
-                    CodesRahul AI
-                    <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/30">
-                      Active
+                  <h3 className="text-xs font-semibold font-serif text-chalk flex items-center gap-1.5 leading-none">
+                    CodesRahul Assistant
+                    <span className="px-1.5 py-0.5 rounded-sm text-[9px] bg-panel text-acidText font-medium border border-edge">
+                      Live
                     </span>
                   </h3>
-                  <p className="text-[10px] font-mono text-slate-500 dark:text-gray-400 mt-0.5">
-                    Instant • Portfolio Assistant
+                  <p className="text-[10px] text-mist mt-0.5">
+                    Projects, stack &amp; availability
                   </p>
                 </div>
               </div>
 
               {/* Window Controls */}
-              <div className="flex items-center gap-0.5 sm:gap-1">
-                {/* Corner Switcher Button */}
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={toggleDockSide}
                   title={`Dock to ${dockSide === "right" ? "Left" : "Right"} side`}
                   aria-label={`Switch chat dock to ${dockSide === "right" ? "left" : "right"}`}
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-amber-500 hover:bg-amber-500/10 active:scale-95 transition-all text-xs touch-manipulation"
+                  className="w-7 h-7 flex items-center justify-center border border-transparent hover:border-edge text-mist hover:text-chalk transition-colors text-xs touch-manipulation"
                 >
                   <FaExchangeAlt size={11} />
                 </button>
-
-                {/* Clear Chat */}
                 <button
                   type="button"
                   onClick={handleClearChat}
                   title="Clear chat"
                   aria-label="Clear chat messages"
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 active:scale-95 transition-all text-xs touch-manipulation"
+                  className="w-7 h-7 flex items-center justify-center border border-transparent hover:border-edge text-mist hover:text-chalk transition-colors text-xs touch-manipulation"
                 >
                   <FaTrashAlt size={12} />
                 </button>
-
-                {/* Minimize / Expand */}
                 <button
                   type="button"
                   onClick={() => setIsMinimized(!isMinimized)}
                   title={isMinimized ? "Expand" : "Minimize"}
                   aria-label={isMinimized ? "Expand chat" : "Minimize chat"}
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 active:scale-95 transition-all text-xs touch-manipulation"
+                  className="w-7 h-7 flex items-center justify-center border border-transparent hover:border-edge text-mist hover:text-chalk transition-colors text-xs touch-manipulation"
                 >
                   <FaChevronDown
                     size={12}
                     className={`transition-transform duration-200 ${isMinimized ? "rotate-180" : ""}`}
                   />
                 </button>
-
-                {/* Close */}
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
                   title="Close"
                   aria-label="Close chat window"
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-slate-200/60 dark:hover:bg-white/10 active:scale-95 transition-all text-xs touch-manipulation"
+                  className="w-7 h-7 flex items-center justify-center border border-transparent hover:border-edge text-mist hover:text-rose-500 transition-colors text-xs touch-manipulation"
                 >
                   <FaTimes size={13} />
                 </button>
@@ -757,31 +749,29 @@ export default function PortfolioChatbot() {
             {/* Message Area */}
             {!isMinimized && (
               <>
-                <div className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 space-y-3.5 sm:space-y-4 text-xs font-sans text-slate-800 dark:text-gray-200 scroll-smooth overscroll-contain">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 space-y-3.5 sm:space-y-4 text-xs font-sans text-chalk scroll-smooth overscroll-contain">
                   {messages.map((msg) => (
                     <div
                       key={msg.id}
                       className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
                     >
                       <div
-                        className={`max-w-[88%] sm:max-w-[85%] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 leading-relaxed break-words ${
+                        className={`max-w-[88%] sm:max-w-[85%] px-3.5 sm:px-4 py-2.5 sm:py-3 leading-relaxed break-words ${
                           msg.sender === "user"
-                            ? "bg-amber-500 text-black font-medium shadow-md rounded-br-none"
-                            : "bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-gray-200 rounded-bl-none shadow-sm"
+                            ? "bg-acid text-[#08080A] font-medium"
+                            : "bg-night border border-edge text-chalk"
                         }`}
                       >
                         {renderFormattedText(msg.text)}
-                        {/* Blinking streaming cursor */}
                         {msg.isStreaming && (
-                          <span className="inline-block w-1.5 h-3.5 bg-amber-500 dark:bg-amber-400 animate-pulse ml-0.5 align-middle rounded-sm" />
+                          <span className="inline-block w-1.5 h-3.5 bg-acid animate-pulse ml-0.5 align-middle" />
                         )}
                       </div>
 
-                      <span className="text-[9px] font-mono text-slate-400 dark:text-gray-500 mt-1 px-1">
+                      <span className="text-[10px] text-mist mt-1 px-0.5">
                         {msg.timestamp}
                       </span>
 
-                      {/* Interactive suggestion chips under bot messages */}
                       {msg.sender === "bot" && !msg.isStreaming && msg.suggestions && msg.suggestions.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-2 max-w-full animate-fadeIn">
                           {msg.suggestions.map((sug, sIdx) => (
@@ -789,7 +779,7 @@ export default function PortfolioChatbot() {
                               key={sIdx}
                               type="button"
                               onClick={() => handleSend(sug)}
-                              className="text-[11px] font-mono px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-gray-300 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 active:scale-95 transition-all text-left break-words touch-manipulation"
+                              className="text-[11px] px-3 py-1 rounded-full border border-edge bg-night text-mist hover:border-acid hover:text-chalk transition-colors text-left break-words touch-manipulation"
                             >
                               {sug}
                             </button>
@@ -799,12 +789,11 @@ export default function PortfolioChatbot() {
                     </div>
                   ))}
 
-                  {/* Typing Indicator before first chunk streams */}
                   {isTyping && !messages.some((m) => m.isStreaming) && (
-                    <div className="flex items-center gap-2 p-3 rounded-2xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 w-24">
-                      <span className="w-2 h-2 rounded-full bg-amber-500 animate-bounce" />
-                      <span className="w-2 h-2 rounded-full bg-amber-500 animate-bounce [animation-delay:0.2s]" />
-                      <span className="w-2 h-2 rounded-full bg-amber-500 animate-bounce [animation-delay:0.4s]" />
+                    <div className="flex items-center gap-2 p-3 bg-night border border-edge w-24">
+                      <span className="w-1.5 h-1.5 rounded-full bg-acid animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-acid animate-bounce [animation-delay:0.2s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-acid animate-bounce [animation-delay:0.4s]" />
                     </div>
                   )}
 
@@ -812,21 +801,21 @@ export default function PortfolioChatbot() {
                 </div>
 
                 {/* Direct Action Quick Bar */}
-                <div className="px-3 sm:px-4 py-2 sm:py-2.5 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-gray-400 bg-slate-50/60 dark:bg-white/[0.01] shrink-0">
-                  <span className="hidden xs:inline">Quick Connect:</span>
+                <div className="px-4 py-2 border-t border-edge flex items-center justify-between text-[11px] text-mist bg-night shrink-0">
+                  <span className="hidden xs:inline">Direct connect:</span>
                   <div className="flex items-center gap-3 ml-auto xs:ml-0">
                     <a
                       href={PREFILLED_WHATSAPP}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline py-1 px-1.5 rounded active:bg-emerald-500/10 transition-colors touch-manipulation"
+                      className="inline-flex items-center gap-1.5 text-chalk hover:text-acidText underline underline-offset-4 transition-colors py-1 touch-manipulation"
                     >
                       <FaWhatsapp size={13} /> <span>WhatsApp</span>
                     </a>
                     <span>•</span>
                     <a
                       href={`mailto:${RAHUL_PROFILE.email}`}
-                      className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 hover:underline py-1 px-1.5 rounded active:bg-amber-500/10 transition-colors touch-manipulation"
+                      className="inline-flex items-center gap-1.5 text-chalk hover:text-acidText underline underline-offset-4 transition-colors py-1 touch-manipulation"
                     >
                       <FaEnvelope size={12} /> <span>Email</span>
                     </a>
@@ -839,7 +828,7 @@ export default function PortfolioChatbot() {
                     e.preventDefault();
                     handleSend();
                   }}
-                  className="p-2.5 sm:p-3 border-t border-slate-200 dark:border-white/10 bg-white dark:bg-black/40 flex items-center gap-2 shrink-0 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
+                  className="p-3 border-t border-edge bg-panel flex items-center gap-2 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
                 >
                   <input
                     ref={inputRef}
@@ -851,12 +840,12 @@ export default function PortfolioChatbot() {
                     autoComplete="off"
                     autoCorrect="off"
                     autoCapitalize="sentences"
-                    className="flex-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full px-3.5 sm:px-4 py-2 sm:py-2.5 text-base sm:text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:border-amber-500/60 transition-all disabled:opacity-50"
+                    className="flex-1 bg-night border border-edge rounded-sm px-3.5 py-2 text-sm sm:text-xs text-chalk placeholder:text-mist/60 focus:outline-none focus:border-acid transition-colors disabled:opacity-50"
                   />
                   <button
                     type="submit"
                     disabled={!inputMessage.trim() || isTyping}
-                    className="w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:hover:bg-amber-500 text-black flex items-center justify-center transition-all shadow-sm shrink-0 active:scale-90 touch-manipulation"
+                    className="w-9 h-9 rounded-full bg-acid hover:bg-acid/90 disabled:opacity-40 text-[#08080A] flex items-center justify-center transition-colors shrink-0 touch-manipulation"
                     aria-label="Send message"
                   >
                     <FaPaperPlane size={12} />

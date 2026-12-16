@@ -96,6 +96,41 @@ const stats = [
   { label: "Search work", value: "Technical SEO" },
 ];
 
+const coreSkills = [
+  "React 19",
+  "Next.js 15",
+  "TypeScript",
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "PostgreSQL",
+  "Tailwind CSS",
+  "Kotlin",
+  "Jetpack Compose",
+  "Socket.IO",
+  "Docker",
+  "Technical SEO",
+];
+
+const faqs = [
+  {
+    q: "Who is Rahul Misal (CodesRahul) and what services do you offer?",
+    a: "Full stack web developer, technical SEO specialist, and native Android engineer based in Pune, India. Available for Next.js/MERN platforms, Kotlin Android apps, Shopify modifications, and Core Web Vitals optimization.",
+  },
+  {
+    q: "What technologies do you specialize in?",
+    a: "Next.js 15, React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Tailwind CSS, and native Android (Kotlin, Jetpack Compose), backed by HSTS/CSP security headers and Schema.org SEO.",
+  },
+  {
+    q: "Do you provide Technical SEO and Core Web Vitals optimization?",
+    a: "Yes. Deep technical SEO audits, JSON-LD microdata, crawl budget cleanup, and Core Web Vitals tuning (LCP < 1.5s, CLS < 0.05, INP < 50ms) proven on UdemyWala and TaskFlow.",
+  },
+  {
+    q: "How can I hire Rahul Misal for a project or full-time role?",
+    a: "Use the Contact page, email codesrahul96@gmail.com, or message on WhatsApp at +91 88051 59425. Immediate joiner for full-time roles and freelance contracts.",
+  },
+];
+
 export default function Home() {
   const selectedProjects = projectsData.slice(0, 6);
 
@@ -165,6 +200,18 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Hairline Tech Stack Marquee */}
+      <section className="border-b border-edge bg-panel py-4 overflow-hidden select-none">
+        <div className="flex w-max animate-marquee">
+          {[...coreSkills, ...coreSkills, ...coreSkills].map((tech, idx) => (
+            <div key={idx} className="flex items-center gap-6 px-5 text-sm text-mist">
+              <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+              <span className="font-medium tracking-tight text-chalk">{tech}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Flagship Work */}
@@ -297,6 +344,29 @@ export default function Home() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="border-t border-edge">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:px-10 md:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 className="font-serif text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.1] text-chalk">
+              Frequently asked.
+            </h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mist">
+              Common questions around engineering stack, SEO deliverables, and availability.
+            </p>
+          </div>
+
+          <dl className="divide-y divide-edge border-t border-edge">
+            {faqs.map((item) => (
+              <div key={item.q} className="py-6">
+                <dt className="font-serif text-lg font-semibold text-chalk">{item.q}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-mist">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

@@ -100,6 +100,16 @@
       transform: scale(1);
     }
   }
+
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
 }
 
 /* Circular Reveal View Transition for Theme Toggle */

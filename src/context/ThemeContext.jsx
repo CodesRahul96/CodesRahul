@@ -146,13 +146,19 @@ export function ThemeProvider({ children }) {
    * System (Auto) -> Dark -> Light -> System (Auto)
    */
   const toggleTheme = (options) => {
-    const cycleMap = {
-      system: "dark",
-      dark: "light",
-      light: "system",
-    };
-
-    const nextTheme = cycleMap[themeRef.current] || "dark";
+    const currentResolved = resolveAppearance(themeRef.current);
+    const nextTheme =
+      themeRef.current === "system"
+        ? currentResolved === "dark"
+          ? "light"
+          : "dark"
+        : themeRef.current === "light"
+          ? currentResolved === "light" && resolveAppearance("system") === "dark"
+            ? "dark"
+            : "system"
+          : resolveAppearance("system") === "dark"
+            ? "light"
+            : "system";
     const nextResolved = resolveAppearance(nextTheme);
     const isNextLight = nextResolved === "light";
 

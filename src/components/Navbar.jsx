@@ -27,10 +27,20 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:gap-7 md:flex">
           {NAV_LINKS.map((item) => {
             const isActive = pathname === item.path;
-            return (
+            return item.external ? (
+              <a
+                key={item.name}
+                href={item.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap text-sm text-mist transition-colors duration-200 hover:text-chalk"
+              >
+                {item.name} ↗
+              </a>
+            ) : (
               <Link
                 key={item.name}
                 href={item.path}
@@ -93,7 +103,18 @@ const Navbar = () => {
           <nav aria-label="Mobile" className="divide-y divide-edge">
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.path;
-              return (
+              return item.external ? (
+                <a
+                  key={item.name}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="block py-3.5 text-sm text-mist"
+                >
+                  {item.name} ↗
+                </a>
+              ) : (
                 <Link
                   key={item.name}
                   href={item.path}

@@ -26,12 +26,23 @@ function Footer() {
           <ul className="space-y-2">
             {NAV_LINKS.map((item) => (
               <li key={item.name}>
-                <Link
-                  href={item.path}
-                  className="text-sm text-mist transition-colors hover:text-chalk"
-                >
-                  {item.name}
-                </Link>
+                {item.external ? (
+                  <a
+                    href={item.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-mist transition-colors hover:text-chalk"
+                  >
+                    {item.name} ↗
+                  </a>
+                ) : (
+                  <Link
+                    href={item.path}
+                    className="text-sm text-mist transition-colors hover:text-chalk"
+                  >
+                    {item.name}
+                  </Link>
+                )}
               </li>
             ))}
             <li>
