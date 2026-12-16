@@ -15,6 +15,7 @@ function ContactContent() {
     email: "",
     phone: "",
     subject: initialService,
+    timeline: "Flexible / Discuss",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,27 +35,69 @@ function ContactContent() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
+  const buildInquiryText = () => {
+    const lines = [
+      `Hi Rahul, I'd like to discuss a project/inquiry.`,
+      ``,
+      `Name: ${formData.name.trim()}`,
+      formData.email.trim() ? `Email: ${formData.email.trim()}` : null,
+      formData.phone.trim() ? `Phone/WhatsApp: ${formData.phone.trim()}` : null,
+      `Topic: ${formData.subject}`,
+      `Timeline: ${formData.timeline}`,
+      ``,
+      `Details:`,
+      formData.message.trim(),
+    ].filter((line) => line !== null);
+    return lines.join("\n");
+  };
+
+  const handleWhatsAppSend = () => {
+    if (!formData.name.trim() || !formData.message.trim()) {
+      toast.error("Please enter your name and project details before sending on WhatsApp.");
+      return;
+    }
+    const text = encodeURIComponent(buildInquiryText());
+    window.open(`https://wa.me/918805159425?text=${text}`, "_blank", "noopener,noreferrer");
+    toast.success("Opening WhatsApp with your project inquiry.");
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      toast.error("Please fill in all required fields.");
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast.error("Please fill in name, email, and message.");
       return;
     }
 
     setIsSubmitting(true);
     const payload = new FormData(e.currentTarget);
+    if (formData.timeline) {
+      payload.set(
+        "message",
+        `Timeline: ${formData.timeline}\n\n${formData.message.trim()}`
+      );
+    }
     const result = await sendEmail(payload);
     setIsSubmitting(false);
 
     if (result?.error) {
-      toast.error(result.error);
+      toast.error(result.error, {
+        action: {
+          label: "Open Email App",
+          onClick: () => {
+            const subject = encodeURIComponent(`[CodesRahul] ${formData.subject} — ${formData.name}`);
+            const body = encodeURIComponent(buildInquiryText());
+            window.location.href = `mailto:codesrahul96@gmail.com?subject=${subject}&body=${body}`;
+          },
+        },
+      });
     } else {
-      toast.success("Message sent successfully. I will reply shortly.");
+      toast.success("Inquiry sent via email. I will reply shortly.");
       setFormData({
         name: "",
         email: "",
         phone: "",
         subject: "Full-Stack Web Platforms",
+        timeline: "Flexible / Discuss",
         message: "",
       });
     }
@@ -247,6 +290,25 @@ function ContactContent() {
               </div>
 
               <div>
+                <label htmlFor="contact-timeline" className="mb-1.5 block text-sm text-chalk">
+                  Timeline <span className="text-mist">(optional)</span>
+                </label>
+                <select
+                  id="contact-timeline"
+                  name="timeline"
+                  value={formData.timeline}
+                  onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                  className="h-11 w-full rounded-sm border border-edge bg-night px-3 text-sm text-chalk focus:border-acid focus:outline-none focus-visible:ring-2 focus-visible:ring-acid/40"
+                >
+                  <option value="Flexible / Discuss">Flexible / Let&apos;s discuss</option>
+                  <option value="Urgent (< 2 weeks)">Urgent (&lt; 2 weeks)</option>
+                  <option value="2–4 weeks">2–4 weeks</option>
+                  <option value="1–3 months">1–3 months</option>
+                  <option value="Full-Time Role (Immediate)">Full-Time Role (Immediate)</option>
+                </select>
+              </div>
+
+              <div>
                 <label htmlFor="contact-message" className="mb-1.5 block text-sm text-chalk">
                   Message <span className="text-mist">(required)</span>
                 </label>
@@ -257,18 +319,27 @@ function ContactContent() {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell me about your project, timeline, or role..."
+                  placeholder="Tell me about your project, scope, timeline, or role..."
                   className="w-full rounded-sm border border-edge bg-night p-3 text-sm text-chalk placeholder:text-mist/50 focus:border-acid focus:outline-none focus-visible:ring-2 focus-visible:ring-acid/40"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex h-11 items-center rounded-full bg-acid px-7 text-sm font-medium text-[#08080A] transition-colors hover:bg-acid/90 disabled:opacity-50"
-              >
-                {isSubmitting ? "Sending..." : "Send message"}
-              </button>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex h-11 items-center rounded-full bg-acid px-7 text-sm font-medium text-[#08080A] transition-colors hover:bg-acid/90 disabled:opacity-50"
+                >
+                  {isSubmitting ? "Sending..." : "Send via Email"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleWhatsAppSend}
+                  className="inline-flex h-11 items-center rounded-full border border-edge px-6 text-sm font-medium text-chalk transition-colors hover:border-chalk/40"
+                >
+                  Send via WhatsApp
+                </button>
+              </div>
             </form>
           </div>
         </div>
