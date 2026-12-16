@@ -1,12 +1,13 @@
 export const metadata = {
-  title: 'About Rahul Misal — Full Stack Engineer & Technical SEO Specialist',
-  description: 'Background, engineering journey, and technical specializations of Rahul Misal — Full Stack Software Engineer and Technical SEO Specialist based in Pune, India. Specializing in Next.js, MERN stack, Core Web Vitals, and native Android development.',
+  title: 'About Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer | Pune',
+  description: 'Background, engineering experience, and skills of Rahul Misal (CodesRahul) — Full Stack Developer, Native Android Engineer, Technical SEO/AEO/GEO & Digital Marketing Specialist, DevOps CI/CD Engineer, and Tech Blogger in Pune, India.',
   keywords: [
     'Rahul Misal Biography',
     'Full Stack Engineer Pune',
-    'Technical SEO Specialist Pune',
-    'MERN Stack Developer Experience',
+    'Technical SEO AEO GEO Specialist Pune',
+    'DevOps CI CD Engineer Pune',
     'Android Kotlin Engineer Pune',
+    'Tech Blogger Blogsify',
     'CodesRahul About',
   ],
   alternates: {
@@ -16,15 +17,15 @@ export const metadata = {
     type: 'profile',
     locale: 'en_US',
     url: 'https://www.codesrahul.in/about',
-    title: 'About Rahul Misal — Full Stack Engineer & Technical SEO Specialist',
-    description: 'Detailed background, technical skills, and engineering experience of Rahul Misal — Full Stack Software Engineer from Pune, India specializing in Next.js, Core Web Vitals, and Android development.',
+    title: 'About Rahul Misal — Full Stack, Android, SEO & DevOps Engineer',
+    description: '2.5+ years building Next.js/MERN platforms, Kotlin Android apps, automated CI/CD pipelines, and search-optimized growth systems.',
     siteName: 'CodesRahul',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'About Rahul Misal — Full Stack Engineer & Technical SEO Specialist',
+        alt: 'About Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer',
       },
     ],
   },

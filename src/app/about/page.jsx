@@ -3,21 +3,6 @@ import Link from "next/link";
 import ContactStrip from "../../components/ContactStrip";
 import DownloadCvButton from "../../components/DownloadCvButton";
 
-export const metadata = {
-  title: "About Rahul Misal — Full Stack, Android, Technical SEO & DevOps Engineer | Pune",
-  description:
-    "Rahul Misal (CodesRahul) — Full Stack Developer, Native Android Engineer, Technical SEO/AEO/GEO & Digital Marketing Specialist, DevOps CI/CD Engineer, and Tech Blogger in Pune, India.",
-  alternates: {
-    canonical: "https://www.codesrahul.in/about",
-  },
-  openGraph: {
-    title: "About Rahul Misal — Full Stack, Android, SEO & DevOps Engineer",
-    description:
-      "2.5+ years building Next.js/MERN platforms, Kotlin Android apps, automated CI/CD pipelines, and search-optimized growth systems.",
-    url: "https://www.codesrahul.in/about",
-  },
-};
-
 const stats = [
   { label: "Years shipping", value: "2.5+" },
   { label: "Projects built", value: "20+" },

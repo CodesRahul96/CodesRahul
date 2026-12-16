@@ -2,21 +2,6 @@ import React from "react";
 import Link from "next/link";
 import ContactStrip from "../../components/ContactStrip";
 
-export const metadata = {
-  title: "Services — Full Stack, Android, Technical SEO, DevOps CI/CD & Digital Marketing",
-  description:
-    "Full stack Next.js and MERN web development, native Kotlin Android apps, Technical SEO/AEO/GEO, digital marketing analytics, DevOps CI/CD pipelines, and technical blogging.",
-  alternates: {
-    canonical: "https://www.codesrahul.in/services",
-  },
-  openGraph: {
-    title: "Services — Full Stack, Android, Technical SEO & DevOps CI/CD | CodesRahul",
-    description:
-      "Production engineering across Next.js, Kotlin Android, Technical SEO/AEO/GEO, GA4/GTM digital marketing, and GitHub Actions/Docker CI/CD.",
-    url: "https://www.codesrahul.in/services",
-  },
-};
-
 const services = [
   {
     num: "01",

@@ -1,12 +1,13 @@
 export const metadata = {
-  title: 'Projects & Engineering Showcase — Full Stack, Technical SEO & Android',
-  description: 'Explore production-grade Next.js platforms, Google #1 ranked discovery engines, real-time collaboration tools, and native Android applications built by Rahul Misal (CodesRahul).',
+  title: 'Projects — Full Stack, Android, Technical SEO & Linux Systems | CodesRahul',
+  description: 'Shipped Next.js platforms, #1 Google-ranked search systems, real-time Socket.IO apps, native Kotlin Android apps, and Linux desktop tools built by Rahul Misal (CodesRahul).',
   keywords: [
     'MERN Stack Projects',
-    'Technical SEO Portfolio',
+    'Technical SEO AEO Portfolio',
     'UdemyWala Google Rank 1',
     'TaskFlow Kanban',
     'Android Kotlin Apps',
+    'OMEN Space Linux Rust',
     'CodesRahul Projects',
   ],
   alternates: {
@@ -16,8 +17,8 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.codesrahul.in/projects',
-    title: 'Projects & Engineering Showcase — Rahul Misal',
-    description: 'Explore production Next.js platforms, Google #1 ranked web apps, and native Android applications engineered by Rahul Misal.',
+    title: 'Projects — Full Stack, Android, SEO & Linux Systems | Rahul Misal',
+    description: 'Explore production Next.js platforms, Google #1 ranked web apps, native Android applications, and Linux tools engineered by Rahul Misal.',
     siteName: 'CodesRahul',
     images: [
       {

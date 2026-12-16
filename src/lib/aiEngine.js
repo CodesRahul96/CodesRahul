@@ -521,7 +521,7 @@ export function generateAiResponse(userMessage, conversationHistory = []) {
         `Here is Rahul's take on choosing the right tool for the job:\n\n` +
         `• **Next.js vs Vite:** Vite is unbeatable for snappy single-page client apps (like TaskFlow); Next.js 15 is king for SEO-critical platforms and server-side rendering (like UdemyWala).\n` +
         `• **Kotlin vs Java:** Kotlin wins hands down for modern Android. Coroutines eliminate callback hell, and Compose makes declarative UIs 10x faster to build than XML.\n` +
-        `• **React vs Vue:** React's vast ecosystem and TypeScript synergy make it ideal for high-scale enterprise applications.\n\n` +
+        `• **React vs Vue:** React's ecosystem and strong TypeScript support make it a reliable fit for large-scale production applications.\n\n` +
         `Rahul selects tech stacks based on performance, team maintainability, and user requirements.`,
       suggestions: [
         "🛠 What is Rahul's full tech stack?",
@@ -837,6 +837,24 @@ export function generateAiResponse(userMessage, conversationHistory = []) {
         "🚀 View 20+ Shipped Projects",
         "📩 Contact Rahul directly",
         "🛠 See Technical Skills"
+      ]
+    };
+  }
+
+  // =========================================================================
+  // 11B. DEVOPS, CI/CD, DIGITAL MARKETING & TECH BLOGGING
+  // =========================================================================
+  if (/devops|ci\/cd|cicd|docker|github actions|nginx|cloudflare|digital marketing|ga4|gtm|tag manager|aeo|geo|blog|blogsify/.test(query)) {
+    return {
+      text: `### ⚙️ **DevOps, Growth & Technical Writing**\n\n` +
+        `Beyond web and Android builds, Rahul handles production infrastructure and organic growth:\n\n` +
+        `• **DevOps & CI/CD:** GitHub Actions build/test/deploy pipelines, Docker containers, Linux VPS & Nginx reverse proxies, Cloudflare DNS/CDN/SSL, and HSTS/CSP security headers.\n` +
+        `• **Technical SEO, AEO, GEO & Digital Marketing:** Schema.org JSON-LD, \`llms.txt\` AI search indexing, Core Web Vitals tuning (LCP < 1.5s), Google Search Console audits, GA4, Google Tag Manager, and Merchant feeds.\n` +
+        `• **Tech Blogging:** Publishes engineering tutorials and system write-ups on [Blogsify](https://blogsify.indevs.in/).`,
+      suggestions: [
+        "🛠 View Services",
+        "🚀 Check UdemyWala SEO Case",
+        "📩 Send Project Inquiry"
       ]
     };
   }

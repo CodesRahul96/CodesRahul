@@ -1,11 +1,11 @@
 export const metadata = {
-  title: 'Contact Rahul Misal — Hire Full Stack & Technical SEO Specialist in Pune',
-  description: 'Initiate a project, hire for full-time engineering roles, or discuss freelance contracts with Rahul Misal — Full Stack Software Engineer and Technical SEO Specialist based in Pune, India.',
+  title: 'Contact Rahul Misal — Hire Full Stack, Android, SEO & DevOps Engineer | Pune',
+  description: 'Send a project inquiry via Email or WhatsApp, or hire Rahul Misal for full-time engineering roles, Next.js/MERN builds, Kotlin Android apps, Technical SEO/AEO/GEO audits, and DevOps CI/CD pipelines.',
   keywords: [
     'Hire Full Stack Developer Pune',
-    'Hire Technical SEO Specialist Pune',
-    'Hire MERN Stack Developer Pune',
-    'Hire Android Developer',
+    'Hire Technical SEO AEO Specialist Pune',
+    'Hire DevOps CI CD Engineer Pune',
+    'Hire Android Developer India',
     'Contact CodesRahul',
   ],
   alternates: {
@@ -15,8 +15,8 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.codesrahul.in/contact',
-    title: 'Contact Rahul Misal — Hire Full Stack & SEO Specialist in Pune',
-    description: 'Get in touch with Rahul Misal for software engineering, technical SEO audits, and freelance contracts in Pune, India or remote worldwide.',
+    title: 'Contact Rahul Misal — Full Stack, Android, SEO & DevOps Engineer',
+    description: 'Reach out via Email or WhatsApp for software engineering, Technical SEO/AEO/GEO, Digital Marketing, and DevOps CI/CD work in Pune or remote worldwide.',
     siteName: 'CodesRahul',
     images: [
       {
