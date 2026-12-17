@@ -9,24 +9,24 @@ export default function manifest() {
     theme_color: '#C7F464',
     icons: [
       {
-        src: '/logo.svg',
+        src: '/logo.svg?v=2',
         sizes: 'any',
         type: 'image/svg+xml',
       },
       {
-        src: '/icon-192.png',
+        src: '/icon-192.png?v=2',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'maskable any',
       },
       {
-        src: '/icon-512.png',
+        src: '/icon-512.png?v=2',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable any',
       },
       {
-        src: '/logo.png',
+        src: '/logo.png?v=2',
         sizes: '96x96',
         type: 'image/png',
       },
